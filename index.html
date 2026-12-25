@@ -39,7 +39,7 @@ textarea{flex:1;min-width:0;border:0;background:none;padding:6px 4px;font-size:1
 #go{margin-block:-5px;flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;background:none;padding:0}#go img{width:40px;height:40px;mix-blend-mode:multiply}
 .star{display:block;border:0;background:none;padding:0}.star img{display:block;width:100%;height:100%}.star{width:56px;height:56px}
 #go img,.star img{transition:transform .35s var(--ease)}#go:hover img{transform:rotate(-10deg) scale(1.08)}.star:hover img{transform:scale(1.1)}#go:active img,.star:active img{transform:scale(.94)}
-body:not(.new) form{--edge:9px}body:not(.new) .plate{min-height:54px;padding-block:8px}body:not(.new) #q{font-size:21px;padding-block:0 4px}body:not(.new) #q:not(:focus){max-height:3.15em;scrollbar-width:none}/* over the results a long question keeps to two lines until it is touched */
+body:not(.new) form{--edge:9px}body:not(.new) .plate{min-height:54px;padding-block:8px}body:not(.new) #q{font-size:21px;padding-block:0 4px}#q:not(:focus){max-height:3.2em;scrollbar-width:none}body:not(.new) #q:not(:focus){max-height:3.15em}/* a long question keeps to two lines until it is touched */
 .many{text-align:center;margin:0}.many select{width:auto}#note{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;margin:10px 0 0;font-size:14px;text-shadow:0 1px 3px #04252b;text-align:center}#note label{display:flex;gap:6px;align-items:center;cursor:pointer}#note input{accent-color:var(--ochre);width:16px;height:16px;margin:0}
 [data-public] .own,html:not([data-public]) .pub{display:none!important}
 
@@ -379,17 +379,20 @@ async function route(){      // follows the address: the first page, or a questi
  if(home){if(front&&matchMedia('(pointer:fine)').matches)$('q').focus({preventScroll:true});return}
  const want=$('ai').checked,key=want+q;data=kept.get(key)||(data?.key==key?data:null);      // turning a page never asks the question again
  if(!data){$('lead').textContent='در حال جستجو';document.body.classList.add('busy');$('found').hidden=$('sift').hidden=$('again').hidden=true;let d,many;
-  try{const r=await fetch(API+'/search',{method:'POST',body:new URLSearchParams(want?{q,sort:1}:{q,pass})});many=r.status==429;if(!r.ok)throw 0;d=Object.assign(await r.json(),{want,key})}catch{}
-  if(d&&!HOW(d))kept.set(key,d);if(me!=run)return;document.body.classList.remove('busy');
-  if(!d)return instead(many?'در زمان کوتاهی سؤال‌های زیادی پرسیده‌اید. کمی بعد دوباره امتحان کنید.':PUBLIC?'جستجو انجام نشد. اینترنت خود را ببینید و چند لحظه دیگر دوباره امتحان کنید.':'جستجو انجام نشد. ببینید برنامه هنوز باز است.','دوباره',route);data=d}
+  try{const r=await fetch(API+'/search',{method:'POST',body:new URLSearchParams({q,...(want?{sort:1}:{pass}),...(sure.has(q)&&{sure:1})})});many=r.status==429;if(!r.ok)throw 0;d=Object.assign(await r.json(),{want,key})}catch{}
+  if(d&&!d.strange&&!HOW(d))kept.set(key,d);if(me!=run)return;document.body.classList.remove('busy');
+  if(!d)return instead(many?'در زمان کوتاهی سؤال‌های زیادی پرسیده‌اید. کمی بعد دوباره امتحان کنید.':PUBLIC?'جستجو انجام نشد. اینترنت خود را ببینید و چند لحظه دیگر دوباره امتحان کنید.':'جستجو انجام نشد. ببینید برنامه هنوز باز است.','دوباره',route);
+  if(d.strange)return instead('بیشتر این نوشته را نمی‌شناسیم. شاید هنگام نوشتن اشتباهی شده باشد؛ سؤالتان را دوباره ببینید.','با همین نوشته جستجو کن',()=>{sure.add(q);route()});data=d}
  if(!data.hits.length)return instead('حدیثی با این کلمه‌ها پیدا نشد. سؤال را با کلمه‌های ساده‌تر بنویسید.','پاک کردن سؤال',()=>{location.hash=''});
  if((data.far&&!near()||data.fits===0)&&!data.seen)return instead('در این کتاب‌ها حدیثی درباره این سؤال پیدا نشد. اگر سؤال درباره چیزی از زمان ماست، موضوع کلی‌ترش را بپرسید؛ مثلا به جای «ویزا ندادند چه کنم؟» بنویسید «وقتی کارم گره خورده چه کنم؟».','نزدیک‌ترین احادیث را نشان بده',()=>{data.seen=true;show()});
  show();$('lead').focus({preventScroll:true});if(toArabic)$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});toArabic=false}
+const sure=new Set;      // questions the server took for random letters and the visitor wants searched all the same
 const ask=q=>{const a='#'+new URLSearchParams({q});if(location.hash==a){data=null;route()}else location.hash=a};
 for(const at of ['books','books2']){const L=BOOKS.map(([b,by,n,fa])=>el('li','',el('span','',el('b','',b),' '+by),el('span','soft',`${N(n.toLocaleString('en')).replace(/,/g,'٬')} ${fa==3?'خطبه، نامه و سخن':'حدیث'}`,el('span','pub',['، فعلا فقط عربی','، با ترجمه فارسی','، بیشتر آن با ترجمه فارسی','، فعلا فقط عربی و بدون سند'][fa||0]))));$(at).append(...L.slice(0,10));$(at).after(el('details','',el('summary','',`${N(L.length-10)} کتاب دیگر`),el('ul','books',...L.slice(10))))}
 for(const x of $('d').querySelectorAll('details')){const c=x.cloneNode(true);c.removeAttribute('id');$('more').append(c)}
 
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!word(q)){$('q').setCustomValidity('سؤالتان را با دست‌کم یک کلمه بنویسید.');$('q').reportValidity();return}ask(q)};$('q').addEventListener('input',()=>$('q').setCustomValidity(''));
+$('q').onblur=()=>$('q').scrollTop=0;$('go').onmousedown=e=>e.preventDefault();      // the bar shrinks when it is left: the lens must not move away under the finger
 $('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
 $('write').onsubmit=async e=>{e.preventDefault();const t=$('w-text'),r=$('w-reply'),b=e.target.querySelector('button'),out=$('w-out');out.className='small warn';
  if(!t.value.trim()){out.textContent='پیامتان را بنویسید.';t.focus();return}if(!r.checkValidity()){out.textContent='این ایمیل درست نیست. درستش کنید یا جایش را خالی بگذارید.';r.focus();return}
