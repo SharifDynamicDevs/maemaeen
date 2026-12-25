@@ -98,6 +98,7 @@ b.good,.up{color:var(--good)}b.mid,.warn{color:var(--mid)}b.bad{color:var(--bad)
 
 footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;padding:26px 22px 30px;max-width:1100px;margin:auto}footer p{margin:0;font-size:14px;text-shadow:0 1px 3px #04252b}footer .links{display:flex;flex-wrap:wrap;gap:0 20px}
 .page{flex:1;padding-block:38px 60px}.page h1{font:700 34px/1.6 var(--title);margin:0 0 14px;text-wrap:balance}.page h2{font:700 24px/1.6 var(--title);margin:34px 0 6px}.page p{margin:8px 0;max-width:66ch;text-wrap:pretty}.page .link{padding:0;font-size:inherit}
+#write{all:unset;display:grid;gap:6px;max-width:560px;margin-top:22px}#write label{font-weight:650;margin-top:10px}#write textarea,#write input{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--sheet);color:inherit;font:inherit;padding:8px 12px}#write textarea{resize:vertical;min-height:9em;max-height:none}#write :is(textarea,input):focus{outline:2px solid var(--ochre)}#write button{justify-self:start;margin-top:12px}
 .rules{margin:18px 0;padding:0;list-style:none;counter-reset:r;display:grid;gap:14px}.rules li{counter-increment:r;display:block;position:relative;padding-inline-start:52px;max-width:66ch}.rules li::before{content:counter(r,persian);position:absolute;inset-inline-start:0;top:4px;width:36px;height:36px;display:grid;place-items:center;border-radius:4px;background:var(--glaze) url(/img/wall.webp) 0 0/216px auto;color:var(--ivory);font-weight:700;text-shadow:0 1px 3px #03262c}.rules b{display:block}
 .say{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}.say .link{font-size:13px}.say .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.say .chip{font-size:13px;padding:1px 11px}.say .gap{flex:1}.say p{margin:4px 0}.say label{display:grid;gap:4px;margin:12px 0}.say textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--sheet);padding:8px 12px;font-size:16px;min-height:4.2em}.say textarea:focus{outline:2px solid var(--ochre)}
 dialog{width:min(680px,calc(100vw - 28px));max-height:86dvh;border:0;border-radius:4px;background:var(--sheet);color:var(--ink);padding:0;box-shadow:0 0 0 2px var(--ochre),0 30px 80px #021519cc;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .3s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete}
@@ -136,7 +137,15 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <p>امام کاظم (علیه السلام) درباره این آیه فرمود: هرگاه امامتان از شما پنهان شود، چه کسی برایتان امامی تازه می‌آورد؟</p>
 <p class="soft small">الکافی، جلد ۱، صفحه ۳۳۹، حدیث ۱۴. سند این حدیث در سنجش ما «روشن نیست»، چون درباره یک راوی آن اختلاف است.</p>
 <h2>اگر اشتباهی دیدید</h2>
-<p>هر حدیثی را که باز کنید، زیر آن می‌توانید بنویسید که ترجمه‌اش کجا اشکال دارد یا بگویید که به سؤالتان نمی‌خورد. این نظرها خوانده می‌شوند.</p>
+<p>هر حدیثی را که باز کنید، زیر آن می‌توانید بنویسید که ترجمه‌اش کجا اشکال دارد یا بگویید که به سؤالتان نمی‌خورد. این نظرها خوانده می‌شوند. برای هر چیز دیگر، <a class="link" href="#contact">با ما تماس بگیرید</a>.</p>
+</article>
+<article class="wrap page" id="p-contact" hidden>
+<h1>ارتباط با ما</h1>
+<p>پیشنهاد، انتقاد، اشتباهی که دیده‌اید یا کتابی که جایش خالی است؛ هر چه هست برایمان بنویسید. پیام‌ها خوانده می‌شوند.</p>
+<p class="soft">به سؤال شرعی جواب نمی‌دهیم. برای اشکال ترجمه یک حدیث، بهتر است همان حدیث را باز کنید و «ترجمه اشکال دارد؟» را بزنید تا بدانیم کدام حدیث است.</p>
+<form id="write" novalidate><label for="w-text">پیام شما</label><textarea id="w-text" maxlength="2000" rows="6" required></textarea>
+<label for="w-reply">ایمیل شما، فقط اگر جواب می‌خواهید</label><input id="w-reply" type="email" maxlength="200" autocomplete="email" dir="ltr">
+<button class="open" type="submit">فرستادن پیام</button><p class="small" id="w-out" role="status"></p></form>
 </article>
 <article class="wrap page" id="p-ratings" hidden>
 <h1>سند را چگونه می‌سنجیم؟</h1>
@@ -182,13 +191,15 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <p>برای جلوگیری از سوءاستفاده، تعداد سؤال‌های هر نشانی اینترنتی حداکثر یک روز در حافظه موقت شمرده می‌شود و ثبت نمی‌شود. شرکتی که سایت روی آن قرار دارد ممکن است مانند هر سایت دیگری نشانی بازدیدکنندگان را طبق قوانین خودش نگه دارد.</p>
 <h2>نظرهایی که می‌فرستید</h2>
 <p>اگر درباره یک حدیث نظر بدهید، شماره حدیث، متن نظر و تاریخ آن نگه داشته می‌شود؛ و اگر بگویید حدیث به سؤالتان می‌خورد یا نه، متن سؤال هم. نام و نشانی شما همراه آن نگه داشته نمی‌شود.</p>
+<h2>پیام‌های «ارتباط با ما»</h2>
+<p>متن پیام و تاریخ آن نگه داشته می‌شود؛ و اگر ایمیلتان را بنویسید، آن هم، فقط برای جواب دادن به شما. پیام‌ها در پایگاه داده گوگل ذخیره می‌شوند و جایی منتشر نمی‌شوند.</p>
 <h2>روی دستگاه شما</h2>
 <p>فقط این که در هر صفحه چند حدیث می‌خواهید در مرورگر خودتان ذخیره می‌شود.</p>
 </article>
 <main hidden><div class="wrap"><div id="top"><p id="lead" role="status" tabindex="-1"></p><div id="again" hidden></div><div id="sift" hidden><p class="soft" id="split"></p><p class="small warn" id="how"></p><div class="bar" id="chips" role="group" aria-label="فقط این سندها"></div>
 <div class="pick small soft"><label>سنجش سند <select id="who"><option value="us">سنجش ماء مَعین</option><option value="his">نظر علامه مجلسی و پدرش</option></select></label><label>ترتیب <select id="by"><option value="r">نزدیک‌ترین حدیث</option><option value="g">محکم‌ترین سند</option></select></label></div></div></div>
 <div id="found" hidden><div id="list"></div><nav class="pages" id="pages" aria-label="صفحه‌های نتیجه"></nav><p class="many small soft"><label>در هر صفحه <select id="size"><option value="10">۱۰ حدیث</option><option value="20">۲۰ حدیث</option><option value="50">۵۰ حدیث</option></select></label></p></div></div></main>
-<footer><div class="band"></div><div class="wall"><div class="in"><img class="logo" src="/img/logo.webp" width="512" height="512" alt="" loading="lazy"><p>ماء مَعین احادیث را پیدا می‌کند و نشان می‌دهد سندشان چقدر محکم است.</p><div class="links"><a class="plain" href="#about">درباره</a><a class="plain" href="#ratings">سنجش سند</a><a class="plain" href="#translation">ترجمه‌ها</a><a class="plain" href="#sources">منابع</a><a class="plain" href="#privacy">حریم خصوصی</a></div></div></div></footer>
+<footer><div class="band"></div><div class="wall"><div class="in"><img class="logo" src="/img/logo.webp" width="512" height="512" alt="" loading="lazy"><p>ماء مَعین احادیث را پیدا می‌کند و نشان می‌دهد سندشان چقدر محکم است.</p><div class="links"><a class="plain" href="#about">درباره</a><a class="plain" href="#ratings">سنجش سند</a><a class="plain" href="#translation">ترجمه‌ها</a><a class="plain" href="#sources">منابع</a><a class="plain" href="#privacy">حریم خصوصی</a><a class="plain" href="#contact">ارتباط با ما</a></div></div></div></footer>
 <dialog id="one" aria-labelledby="one-name"><div class="band"></div><div class="pad"><div class="one-top"><button class="link" id="back" type="button" hidden>بازگشت به حدیث قبل</button><button class="x" id="one-shut" type="button" aria-label="بستن" title="بستن">×</button></div><h2 id="one-name"></h2><div id="one-text"></div></div></dialog>
 <dialog id="d" aria-label="راهنما"><div class="band"></div><div class="pad">
 <details><summary>سند یعنی چه؟</summary><p>نام کسانی که حدیث را یکی از دیگری نقل کرده‌اند. سند مثل زنجیر است: به اندازه ضعیف‌ترین حلقه‌اش محکم است. هر کاشی کوچک یک راوی است.</p></details>
@@ -351,7 +362,7 @@ const pool=(()=>{const wall=document.querySelector('header .wall'),img=document.
    wall.addEventListener('pointerdown',e=>{if(!on||e.target.closest('form,a[href="#about"],button'))return;const o=wall.getBoundingClientRect(),x=e.clientX-o.left,y=e.clientY-o.top;R=[...R.filter(r=>T-r.t<3.2),{x,y,t:T}].slice(-4);for(const f of F){const d=Math.hypot(f.x-x,f.y-y);if(d<150){f.fear=1.1;f.kick=0;f.aim=Math.atan2(f.y-y,f.x-x)}}});set()}catch(e){console.warn('no pool:',e);c?.remove();c=null}}
  let begun=false;const set=()=>{const want=document.body.classList.contains('new')&&!still.matches;if(want&&!begun){begun=true;return void start()}on=want&&!!tex;document.body.classList.toggle('pool',on);if(on)size();run()};still.addEventListener('change',set);return {set}})();
 let toArabic=false;      // set by the link to the Arabic-only hadith, when they start on another page
-const PAGES=['about','ratings','translation','sources','privacy'];
+const PAGES=['about','ratings','translation','sources','privacy','contact'];
 async function route(){      // follows the address: the first page, or a question and its results
  at_=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));const q=(at_.q||'').trim().slice(0,400),me=++run,home=!word(q);
  const page=PAGES.find(x=>location.hash=='#'+x),front=home&&!page,was=document.body.classList.contains('new');
@@ -373,6 +384,9 @@ for(const x of $('d').querySelectorAll('details')){const c=x.cloneNode(true);c.r
 
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!word(q)){$('q').setCustomValidity('سؤالتان را با دست‌کم یک کلمه بنویسید.');$('q').reportValidity();return}ask(q)};$('q').addEventListener('input',()=>$('q').setCustomValidity(''));
 $('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('write').onsubmit=async e=>{e.preventDefault();const t=$('w-text'),r=$('w-reply'),b=e.target.querySelector('button'),out=$('w-out');out.className='small warn';
+ if(!t.value.trim()){out.textContent='پیامتان را بنویسید.';t.focus();return}if(!r.checkValidity()){out.textContent='این ایمیل درست نیست. درستش کنید یا جایش را خالی بگذارید.';r.focus();return}
+ b.disabled=true;out.textContent='';const s=await tell({about:'message',text:t.value,reply:r.value});b.disabled=false;out.textContent=s==200?'ممنون. پیامتان رسید.':s==429?SENT[429]:'فرستاده نشد. پیامتان هنوز همین‌جاست؛ کمی بعد دوباره امتحان کنید.';if(s==200){out.className='small up';e.target.reset()}};
 $('who').onchange=()=>{who=$('who').value;change({f:''})};$('by').onchange=()=>change({o:$('by').value=='g'?'g':''});
 try{$('ai').checked=localStorage.sort=='1'&&!PUBLIC;if(SIZES.includes(localStorage.size))$('size').value=localStorage.size}catch{}
 $('size').onchange=()=>{try{localStorage.size=$('size').value}catch{}change({})};
