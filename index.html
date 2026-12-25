@@ -1,0 +1,381 @@
+<!doctype html>
+<html data-public data-api="https://search-332376147986.us-central1.run.app" lang="fa" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://search-332376147986.us-central1.run.app; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماء مَعین</title>
+<meta name="description" content="جستجو در احادیث شیعه به زبان خودتان"><meta name="theme-color" content="#0c5560"><link rel="icon" href="/img/icon.png" type="image/png">
+<link rel="preload" href="/img/wall.webp" as="image"><link rel="preload" href="/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Vazirmatn;src:url(/fonts/Vazirmatn.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Amiri;src:url(/fonts/Amiri.woff2);font-display:swap}
+@font-face{font-family:Amiri;src:url(/fonts/Amiri-Bold.woff2);font-weight:700;font-display:swap}
+/* every colour is taken from the tile panel: teal glaze, lapis, ivory letters, ochre petals */
+:root{--glaze:#0c5560;--ivory:#f6f1e3;--ochre:#d2a24a;
+--paper:#fdfaf1;--ground:#f1f6f5;--sheet:#fff;--ink:#0d2b30;--soft:#4a6667;--line:#c9dad8;--link:#0b5f69;--good:#0a6a5e;--mid:#855400;--bad:#a2321f;--good-bg:#e0f0ec;--mid-bg:#f8edd3;--bad-bg:#f9e6e1;color-scheme:light;
+--text:Vazirmatn,system-ui,"SF Arabic",Tahoma,sans-serif;--title:Amiri,"Geeza Pro",serif;--ease:cubic-bezier(.22,.8,.3,1)}
+@media(prefers-color-scheme:dark){:root{--paper:#10292d;--ground:#071a1e;--sheet:#0d272c;--ink:#e8f0ec;--soft:#9cb7b4;--line:#21454a;--link:#7fd0cd;--good:#72d0bd;--mid:#e5b45c;--bad:#f39c88;--good-bg:#10332f;--mid-bg:#2c2716;--bad-bg:#35211d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:16px/1.85 var(--text)}
+button,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
+.soft{color:var(--soft)}.small{font-size:14px}[hidden]{display:none!important}.wrap{width:min(720px,100% - 36px);margin-inline:auto}
+
+/* the wall: glazed tiles, and the flowered row that closes it. The same pieces make the front page, the bar above the results and the foot */
+.wall{background:var(--glaze) url(/img/wall.webp) center/600px auto;color:var(--ivory)}
+.band{height:34px;background:var(--glaze) url(/img/band.webp) center/auto 100%;position:relative;overflow:hidden}
+.wall .plain{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;border:0;background:none;min-height:44px;padding:8px 6px;font-weight:600;color:var(--ivory);font-size:15px;gap:.3em;text-shadow:0 1px 2px #04252b,0 0 8px #04252b}.wall .plain:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--ochre)}
+header{position:relative;z-index:2;view-transition-name:wall}
+header .wall{position:relative}#pool{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.pool #pool{opacity:1}.pool #panel img{opacity:0}.pool #panel{box-shadow:none}.pool .star img,.pool #go img{opacity:0}.pool form{border-image-source:none}body:not(.new) #pool{display:none}
+.top{position:relative;display:grid;align-items:center;padding:0 22px}
+#name{grid-area:name;display:block;view-transition-name:name;border-radius:3px}#name .logo{width:56px;height:56px}.new #name .logo{display:none}#name{display:flex;align-items:center;gap:10px}.logo{display:block;height:auto;border-radius:50%}.logo.big{width:min(220px,56vw);margin:0 auto 26px}footer .logo{width:84px}#word{display:block;width:132px;height:50px;background:var(--ivory);-webkit-mask:url(/img/name.svg) center/contain no-repeat;mask:url(/img/name.svg) center/contain no-repeat;filter:drop-shadow(0 2px 2px #04252b)}
+#panel{display:none;position:relative;overflow:hidden;border-radius:3px;box-shadow:0 0 0 5px #0a4750,0 0 0 7px #c8b48a66,0 18px 40px #03202699}#panel img{display:block;width:100%;height:auto}
+.help{grid-area:help;justify-self:end;display:flex;gap:18px}.ask{grid-area:ask}
+body:not(.new) header{position:sticky;top:0;box-shadow:0 6px 22px #04252b38}
+body:not(.new) .top{grid-template:"name ask help"/1fr minmax(0,720px) 1fr;column-gap:24px;padding-block:12px}body:not(.new) .band{height:20px}body:not(.new) #note{display:none}
+.new .top{grid-template:"help" auto "name" auto "ask" auto/minmax(0,1fr);justify-items:center;padding-block:10px 40px}.new .help{justify-self:stretch;justify-content:space-between}
+.new #name{width:min(100%,720px,max(300px,(100svh - 400px)*1.778));margin:6px 0 28px}.new #word{display:none}.new #panel{display:block}.new .ask{width:min(100%,720px)}
+
+/* the question stands in a cartouche, the frame old tile panels give to writing */
+form{border:0 solid transparent;border-width:0 36px;border-image:url(/img/bar.webp) 0 144 fill/0 36px stretch;transition:filter .25s}body:not(.pool) form:focus-within{filter:brightness(1.06)}
+.plate{display:flex;align-items:center;gap:8px;color:#0d2b30;color-scheme:light;min-height:66px;padding-block:7px}
+textarea{flex:1;min-width:0;border:0;background:none;padding:6px 4px;font-size:18px;line-height:1.8;resize:none;max-height:9em;field-sizing:content}#q{padding:2px 4px 6px;font:700 24px/1.6 var(--title);color:#0c3a44}textarea:focus{outline:0}#q::placeholder{color:#3d5f63;font-weight:400;opacity:1}
+#go{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;background:none;padding:0}#go img{width:40px;height:40px;mix-blend-mode:multiply}
+.star{display:block;border:0;background:none;padding:0}.star img{display:block;width:100%;height:100%}.star{width:56px;height:56px}
+#go img,.star img{transition:transform .35s var(--ease)}#go:hover img{transform:rotate(-10deg) scale(1.08)}.star:hover img{transform:scale(1.1)}#go:active img,.star:active img{transform:scale(.94)}
+body:not(.new) .plate{min-height:54px;padding-block:5px}body:not(.new) #q{font-size:21px;padding-block:0 4px}
+.many{text-align:center;margin:0}.many select{width:auto}#note{display:flex;flex-wrap:wrap;gap:0 18px;justify-content:center;margin:10px 0 0;font-size:14px;text-shadow:0 1px 3px #04252b;text-align:center}#note label{display:flex;gap:6px;align-items:center;cursor:pointer}#note input{accent-color:var(--ochre);width:16px;height:16px;margin:0}
+[data-public] .own,html:not([data-public]) .pub{display:none!important}
+
+/* while it searches, light runs along the flowered row like water in a channel */
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#dffaf5d9 50%,transparent 70%);mix-blend-mode:soft-light;transform:translateX(100%);opacity:0}
+.busy .band::after{opacity:1;animation:flow 1.25s linear infinite}@keyframes flow{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+/* front page, under the wall */
+#home{flex:1;padding-block:44px 64px;display:grid;gap:52px}
+#home h2{font:700 27px/1.6 var(--title);margin:0 0 14px}
+.verse{text-align:center}.verse .ar{font-size:28px;line-height:2;margin:0;text-wrap:balance}.verse p{margin:4px auto 0;text-wrap:balance}
+.asks{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#b8a98a55;padding:5px;border-radius:5px}
+.asks button{position:relative;overflow:hidden;aspect-ratio:1;border:0;border-radius:4px;padding:14px;background:var(--glaze) url(/img/wall.webp) 0 0/calc(600% + 24px) auto;color:var(--ivory);font-size:17px;font-weight:600;line-height:1.75;text-shadow:0 1px 4px #03262c,0 0 14px #03262c;text-wrap:balance}
+.asks button:nth-child(2){background-position:40% 25%}.asks button:nth-child(3){background-position:80% 50%}.asks button:nth-child(4){background-position:20% 100%}
+.asks button::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff6 50%,transparent 65%);transform:translateX(110%);transition:transform .7s var(--ease)}.asks button:hover::after,.asks button:focus-visible::after{transform:translateX(-110%)}
+.key{display:grid;gap:16px;margin:0;padding:0;list-style:none}.key li{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start}.key .t{width:34px;height:34px;margin-top:4px}.key b{font-weight:700}
+.books{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.books li{display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.books b{font:700 20px/1.6 var(--title)}
+
+/* one narrator, one tile: glazed, unglazed or cracked. A row of them is the chain */
+.t{display:inline-block;flex:none;width:20px;height:20px;border-radius:3px;background:center/100% 100%}
+.t.good{background-image:url(/img/tile-good.svg)}.t.mid{background-image:url(/img/tile-mid.svg)}.t.bad{background-image:url(/img/tile-bad.svg)}.t.none{background-image:url(/img/tile-none.svg)}
+.chain{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+
+/* results */
+main{flex:1;padding-block:26px 40px}
+#top{background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--ochre);border-radius:8px;padding:16px 22px 14px;margin-bottom:14px}#again{margin-top:10px}
+#lead{margin:0;font:700 25px/1.6 var(--title);scroll-margin-top:140px;text-wrap:balance}#lead:focus{outline:0}#how{margin:6px 0 0}
+#split{margin:2px 0 0}.link{border:0;background:none;padding:4px 0;color:var(--link);font-size:15px;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:6px;transition:text-decoration-color .2s}.link:hover{text-decoration-color:currentColor}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}.pick{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 6px}.pick label{display:flex;gap:6px;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:5px 13px;font-size:15px;transition:background .2s,border-color .2s}.chip:hover{border-color:var(--link)}.chip .n{color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--glaze);border-color:var(--glaze);color:var(--ivory)}.chip[aria-pressed=true] .n{color:inherit;opacity:.8}.chip[aria-pressed=true] .t{outline:1.5px solid var(--ivory)}
+select{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:14px}
+
+#list article{padding:26px 0 20px;border-bottom:1px solid var(--line)}.fresh>article{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--i)*45ms)}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+h2.src{font:inherit;font-size:15px;margin:0;color:var(--soft)}h2.src b{font:700 19px/1.5 var(--title);color:var(--link);margin-inline-end:10px}.src [lang=ar]{font:17px/1.7 var(--title)}
+.snip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin:6px 0 0;font-size:18px;line-height:2.05;overflow-wrap:anywhere;cursor:pointer}.snip.ar{font-size:22px;line-height:1.95;margin:6px 0 0}
+.foot{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;margin-top:14px}.sound{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px}.sound b{font-weight:650}
+b.good,.up{color:var(--good)}b.mid,.warn{color:var(--mid)}b.bad{color:var(--bad)}b.none{color:var(--soft)}
+.open{border:1px solid var(--link);border-radius:6px;background:none;color:var(--link);padding:5px 14px;font-size:15px;font-weight:600;transition:background .2s,color .2s}.open:hover{background:var(--glaze);border-color:var(--glaze);color:var(--ivory)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .38s var(--ease),visibility .38s}.fold.on{grid-template-rows:1fr;visibility:visible}.fold>*{min-height:0;overflow:hidden}
+.ar{font:23px/2.05 var(--title);margin:10px 0 14px;overflow-wrap:anywhere;text-wrap:pretty}
+#list .opened{position:relative;background:var(--sheet);border:1.5px solid var(--link);border-radius:10px;padding:20px 22px 30px;margin:26px -23px 44px;box-shadow:0 10px 34px #0415191f}.opened .verdict.none{background:var(--ground)}.opened .sound{display:none}.opened .foot{position:absolute;inset:auto 0 -19px;margin:0;justify-content:center}
+.foot .open:not(.shut){font-size:13px;padding:1px 10px}.shut{width:58px;height:38px;border-radius:19px;padding:0;background:var(--glaze);border-color:var(--ochre);display:grid;place-items:center}.shut::before{content:"";width:11px;height:11px;margin-top:6px;border:solid var(--ivory);border-width:2.5px 0 0 2.5px;transform:rotate(45deg)}
+.framed{border:2px solid var(--ochre);outline:1px solid var(--link);outline-offset:3px;border-radius:2px;background:var(--paper);padding:10px 22px 12px;margin:22px 5px}.framed .ar{margin:0}
+.long{max-height:11em;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.long.open-all{max-height:none;-webkit-mask:none;mask:none}
+.fa p{margin:6px 0 0;font-size:18px;line-height:2.05;overflow-wrap:anywhere;text-wrap:pretty;white-space:pre-line}.fa .note{font-size:15px;line-height:1.9;border-inline-start:3px solid var(--ochre);padding-inline-start:12px;margin-top:12px}.fa .by{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin-top:8px;font-size:14px;color:var(--soft)}
+.verdict{border-radius:6px;padding:12px 16px;display:grid;gap:8px}
+.verdict.good{background:var(--good-bg)}.verdict.mid{background:var(--mid-bg)}.verdict.bad{background:var(--bad-bg)}.verdict.none{background:var(--sheet)}.verdict p{margin:0;line-height:1.75}
+.acts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+/* the narrators, one under the other, joined by the grout between the tiles */
+.men{list-style:none;margin:18px 0 4px;padding:0;max-width:540px}.men li{position:relative;display:grid;grid-template-columns:24px 1fr auto;gap:14px;align-items:start;padding:0 0 16px}.men li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:11px;top:26px;bottom:-2px;width:2px;background:var(--ochre)}
+.men .t{width:24px;height:24px;margin-top:3px}.men .g{font-size:14px;text-align:end;padding-top:2px}.g.good{color:var(--good)}.g.mid{color:var(--mid)}.g.bad{color:var(--bad)}.men small{display:block;color:var(--soft);font-size:13px;line-height:1.6}
+.kin{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}.kin p{margin:0}.kin ul{margin:0 0 8px;padding-inline-start:20px}.kin .up{font-weight:650;margin-bottom:6px}.near{border-inline-start:3px solid var(--line);padding-inline-start:14px;margin:12px 0}.near .ar{font-size:20px;margin:4px 0}
+.arabic{margin:44px 0 0;padding-top:20px;scroll-margin-top:120px;position:relative}.arabic::before{content:"";position:absolute;inset:0 0 auto;height:20px;background:url(/img/band.webp) center/auto 100%;border-radius:2px}.arabic h2{font:700 23px/1.6 var(--title);margin:16px 0 0}.arabic p{margin:0}
+.pages{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:30px 0 10px}.pages a{min-width:44px;padding:7px 11px;border-radius:5px;text-align:center;color:var(--link);text-decoration:none;transition:background .2s}.pages a:hover{background:var(--sheet)}.pages a[aria-current]{background:var(--glaze);color:var(--ivory)}
+
+footer .in{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;justify-content:space-between;padding:26px 22px 30px;max-width:1100px;margin:auto}footer p{margin:0;font-size:14px;text-shadow:0 1px 3px #04252b}footer .links{display:flex;flex-wrap:wrap;gap:0 20px}
+.page{flex:1;padding-block:38px 60px}.page h1{font:700 34px/1.6 var(--title);margin:0 0 14px;text-wrap:balance}.page h2{font:700 24px/1.6 var(--title);margin:34px 0 6px}.page p{margin:8px 0;max-width:66ch;text-wrap:pretty}.page .link{padding:0;font-size:inherit}
+.rules{margin:18px 0;padding:0;list-style:none;counter-reset:r;display:grid;gap:14px}.rules li{counter-increment:r;display:block;position:relative;padding-inline-start:52px;max-width:66ch}.rules li::before{content:counter(r,persian);position:absolute;inset-inline-start:0;top:4px;width:36px;height:36px;display:grid;place-items:center;border-radius:4px;background:var(--glaze) url(/img/wall.webp) 0 0/216px auto;color:var(--ivory);font-weight:700;text-shadow:0 1px 3px #03262c}.rules b{display:block}
+.say{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}.say .link{font-size:13px}.say .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.say .chip{font-size:13px;padding:1px 11px}.say .gap{flex:1}.say p{margin:4px 0}.say label{display:grid;gap:4px;margin:12px 0}.say textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--sheet);padding:8px 12px;font-size:16px;min-height:4.2em}.say textarea:focus{outline:2px solid var(--ochre)}
+dialog{width:min(680px,calc(100vw - 28px));max-height:86dvh;border:0;border-radius:4px;background:var(--sheet);color:var(--ink);padding:0;box-shadow:0 0 0 2px var(--ochre),0 30px 80px #021519cc;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .3s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete}
+dialog[open]{opacity:1;transform:none}@starting-style{dialog[open]{opacity:0;transform:translateY(14px)}}dialog::backdrop{background:#03191dc7}
+.one-top{display:flex;align-items:center;position:sticky;top:26px;z-index:1;background:var(--sheet);padding-block:4px}.x{margin-inline-start:auto;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;font-size:24px;line-height:1}.x:hover{background:var(--glaze);color:var(--ivory)}#one-name{font:700 21px/1.6 var(--title);color:var(--link);margin:0}#one-text>.small{margin:0 0 6px}.go{font-weight:650;text-align:start;padding:2px 0}
+dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 22px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:11px 0;font-weight:650;list-style-position:outside;margin-inline-start:20px}details p{margin:0 0 14px;color:var(--soft);padding-inline-start:20px}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.8,.3,1)}
+/* a computer's width: the panel stands beside the list and stays in sight; an opened hadith has its Farsi and Arabic side by side */
+@media(min-width:1060px){main>.wrap{width:min(1240px,100% - 56px)}main>.wrap:has(#found:not([hidden])){display:grid;grid-template-columns:264px minmax(0,1fr);gap:44px;align-items:start}main>.wrap:has(#found[hidden]){max-width:720px}#top:has(+#found:not([hidden])) .bar{flex-direction:column}#top:has(+#found:not([hidden])) .chip .n{margin-inline-start:auto}#top:has(+#found:not([hidden])) .pick label{display:grid;gap:2px;width:100%}#top select{width:100%}#list>article:first-child:not(.opened){padding-top:4px}#list>.opened:first-child{margin-top:0}
+#list .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}#list .pair .framed{margin:12px 5px 22px}}
+@media(min-width:1060px) and (min-height:720px){#top:has(+#found:not([hidden])){position:sticky;top:128px}}/* a lower window would hide its last lines */
+@media(max-width:1000px){body:not(.new) .top{grid-template:"name help" auto "ask ask" auto/auto 1fr;row-gap:6px;padding-block:6px 10px}body:not(.new) header{top:-68px}.ask{justify-self:center;width:min(100%,720px)}}
+@media(max-width:620px){#top{padding:12px 16px}#list .opened{margin-inline:-11px;padding-inline:14px}.pad{padding-inline:16px}.asks{grid-template-columns:1fr 1fr}.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick label{display:grid;gap:2px}.pick select{width:100%;min-width:0;text-overflow:ellipsis}.bar{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none}.chip{flex:none;padding:4px 11px}#lead{font-size:22px}.top{padding-inline:12px}.new #name{margin:4px 0 22px}.new .top{padding-bottom:26px}.wall{background-size:480px auto}form{border-width:0 26px;border-image-width:0 26px}
+.snip,.fa p{font-size:17px}.ar{font-size:21px}.framed{padding-inline:14px}.verse .ar{font-size:24px}#home{gap:42px;padding-top:32px}footer .in{padding-inline:18px}}
+@media(pointer:coarse){.foot .open:not(.shut){min-height:36px}.say .chip{min-height:36px}select{font-size:16px}}/* smaller, and an iPhone zooms in on it */
+@media(prefers-reduced-motion:reduce){*,::before,::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0s!important}.busy .band::after{opacity:.6;transform:none}}
+</style></head><body class="new">
+<header><div class="wall"><div class="top"><div class="help"><a class="star" href="#about" aria-label="درباره ماء مَعین" title="درباره ماء مَعین"><img src="/img/star-flower.webp" width="60" height="60" alt=""></a><button class="star" type="button" data-open="signs" aria-label="نشانه‌ها یعنی چه؟" title="نشانه‌ها یعنی چه؟"><img src="/img/star-tiles.webp" width="60" height="60" alt=""></button></div>
+<a id="name" href="#" aria-label="ماء مَعین، صفحه اول"><img class="logo" src="/img/logo.webp" width="512" height="512" alt=""><span id="word"></span><span id="panel"><img src="/img/name.webp" srcset="/img/name-s.webp 800w,/img/name.webp 1344w" sizes="(max-width:820px) 100vw,800px" width="1344" height="756" alt="ماء مَعین" fetchpriority="high"></span></a>
+<div class="ask"><form id="f" role="search"><div class="plate"><textarea id="q" rows="1" maxlength="400" autocomplete="off" enterkeyhint="search" aria-label="سؤال شما" placeholder="سؤالتان را از احادیث بپرسید"></textarea><button id="go" aria-label="جستجو" title="جستجو"><img src="/img/lens.webp" width="48" height="48" alt=""></button></div></form>
+<div id="note"><label class="own"><input type="checkbox" id="ai">هوش مصنوعی نتیجه‌ها را مرتب کند</label></div></div></div></div><div class="band"></div></header>
+<section id="home" class="wrap">
+<div class="verse"><p class="ar" lang="ar">قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَنْ يَأْتِيكُمْ بِمَاءٍ مَعِينٍ</p><p>بگو: به من بگویید، اگر آب شما در زمین فرو رود، چه کسی برایتان آبی روان می‌آورد؟</p><p class="soft small">قرآن، سوره ملک، آیه ۳۰</p></div>
+<div><h2>چند سؤال برای شروع</h2><div class="asks" id="try"></div></div>
+<div><h2>کنار هر حدیث می‌بینید سندش چقدر محکم است</h2><ul class="key"><li><i class="t good"></i><div><b>کاشی لعاب‌دار: راوی مورد اعتماد</b><br><span class="soft">کتاب‌های قدیمی راوی‌شناسی او را مورد اعتماد دانسته‌اند.</span></div></li><li><i class="t mid"></i><div><b>کاشی بی‌لعاب: روشن نیست</b><br><span class="soft">او را نمی‌شناسیم، نامش نیامده یا درباره‌اش اختلاف است.</span></div></li><li><i class="t bad"></i><div><b>کاشی ترک‌خورده: راوی ضعیف</b><br><span class="soft">همان کتاب‌ها او را ضعیف دانسته‌اند. سند به اندازه ضعیف‌ترین کاشی‌اش محکم است.</span></div></li></ul></div>
+<div><h2>در این کتاب‌ها جستجو می‌کنید</h2><ul class="books" id="books"></ul></div></section>
+<article class="wrap page" id="p-about" hidden>
+<img class="logo big" src="/img/logo.webp" width="512" height="512" alt="نشان ماء مَعین" loading="lazy">
+<h1>درباره ماء مَعین</h1>
+<p>وقتی سؤالی دارید، پیدا کردن احادیث مربوط به آن سخت است: کتاب‌ها عربی و پرحجم‌اند و معلوم نیست به کدام حدیث می‌شود تکیه کرد. ماء مَعین برای همین ساخته شده است. سؤالتان را به زبان خودتان می‌نویسید و احادیث نزدیک به آن را از ۴۵ کتاب کهن شیعه می‌بینید، با ترجمه فارسی هر جا که آماده باشد. راویان الکافی، التوحید و الخصال را هم یکی‌یکی سنجیده‌ایم تا ببینید سند هر حدیث چقدر محکم است؛ سنجش کتاب‌های دیگر هنوز مانده است.</p>
+<h2>چه کاری نمی‌کند</h2>
+<p>به سؤال جواب نمی‌دهد و حکم شرعی نمی‌گوید. سند محکم به تنهایی ثابت نمی‌کند که حدیث درست است، و سند ضعیف ثابت نمی‌کند که نادرست است.</p>
+<h2>چرا «ماء مَعین»؟</h2>
+<p>ماء مَعین یعنی آب روان و گوارا، و از آخرین آیه سوره ملک گرفته شده است. در کتاب الکافی درباره همین آیه آمده است:</p>
+<div class="framed"><p class="ar" lang="ar">في قول الله عز وجل: «قل أرأيتم إن أصبح ماؤكم غورا فمن يأتيكم بماء معين» قال: إذا غاب عنكم إمامكم فمن يأتيكم بإمام جديد.</p></div>
+<p>امام کاظم (علیه السلام) درباره این آیه فرمود: هرگاه امامتان از شما پنهان شود، چه کسی برایتان امامی تازه می‌آورد؟</p>
+<p class="soft small">الکافی، جلد ۱، صفحه ۳۳۹، حدیث ۱۴. سند این حدیث در سنجش ما «روشن نیست»، چون درباره یک راوی آن اختلاف است.</p>
+<h2>اگر اشتباهی دیدید</h2>
+<p>هر حدیثی را که باز کنید، زیر آن می‌توانید بنویسید که ترجمه‌اش کجا اشکال دارد یا بگویید که به سؤالتان نمی‌خورد. این نظرها خوانده می‌شوند.</p>
+</article>
+<article class="wrap page" id="p-ratings" hidden>
+<h1>سند را چگونه می‌سنجیم؟</h1>
+<p>هر حدیث را چند نفر، یکی از دیگری، نقل کرده‌اند تا به کتاب رسیده است. برنامه ما درباره هر راوی به کتاب‌های کهن راوی‌شناسی نگاه می‌کند و از روی قانون‌های ثابت به سند نتیجه می‌دهد. هوش مصنوعی در این نتیجه نقشی ندارد.</p>
+<ol class="rules"><li><b>فقط گواهی نزدیک به زمان راویان.</b> برای سنجش ما، سخن کسانی گواهی به شمار می‌آید که تا سال ۴۶۰ هجری درگذشته‌اند، مانند کشّی، نجاشی و شیخ طوسی.</li>
+<li><b>سند به اندازه ضعیف‌ترین راوی‌اش محکم است.</b> یک راوی ناشناس بس است که نتیجه «روشن نیست» شود، هر قدر بقیه مورد اعتماد باشند.</li>
+<li><b>احترام با اعتماد فرق دارد.</b> اگر کسی را فقط ستوده باشند ولی نگفته باشند «مورد اعتماد» است، نتیجه روشن نیست.</li>
+<li><b>عقیده راوی به تنهایی نمره‌اش را کم نمی‌کند.</b> آنچه می‌سنجیم راستگویی و دقت او در نقل است.</li>
+<li><b>«نمی‌دانیم» را پنهان نمی‌کنیم.</b> اگر چند نفر یک نام داشته باشند یا بخشی از سند خوانده نشود، همان را می‌نویسیم.</li></ol>
+<p>کنار سنجش ما می‌توانید نظر علامه مجلسی و پدرش را هم ببینید. نظر آنان جدا نشان داده می‌شود و در سنجش ما اثری ندارد.</p>
+<h2>پرسش‌های بیشتر</h2><div id="more"></div>
+</article>
+<article class="wrap page" id="p-translation" hidden>
+<h1>ترجمه‌ها</h1>
+<p>ترجمه‌های فارسی این سایت را هوش مصنوعی (Claude) از متن عربی نوشته است، نه یک مترجم. از ترجمه‌های چاپ‌شده در اینجا چیزی نمایش داده نمی‌شود.</p>
+<p>الکافی، التوحید و الخصال کامل ترجمه شده‌اند و از من لا یحضره الفقیه هم بیشتر آن، از آغاز کتاب. کتاب‌های دیگر هنوز فقط به عربی‌اند.</p>
+<h2>چقدر می‌شود به آن‌ها اعتماد کرد؟</h2>
+<p>ترجمه‌ها با برنامه بررسی شده‌اند تا جمله‌ای جا نمانده باشد، و هوش مصنوعی دیگری هم بخشی از آن‌ها را جداگانه با متن عربی سنجیده است. با این همه <b>هنوز هیچ عالمی آن‌ها را نخوانده است</b> و ممکن است اشتباه داشته باشند. متن عربی اصل است و زیر هر ترجمه آن را می‌بینید.</p>
+<h2>نشانه‌ها در ترجمه</h2>
+<p>آنچه میان [ ] آمده در متن عربی نیست و برای روشن شدن جمله اضافه شده است. آیه‌های قرآن میان « » آمده‌اند. هر جا متن عربی مبهم بوده یا واژه‌ای توضیح می‌خواسته، زیر ترجمه یادداشتی هست.</p>
+</article>
+<article class="wrap page" id="p-sources" hidden>
+<h1>منابع</h1>
+<h2>متن احادیث</h2>
+<p>متن عربی کتاب‌ها و کتاب‌های راوی‌شناسی از مجموعه <a class="link" href="https://openiti.org" target="_blank" rel="noopener noreferrer">OpenITI</a> است، با مجوز <a class="link" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fa" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. ما متن را به احادیث جداگانه بریده‌ایم، سند را از سخن جدا کرده‌ایم و پانویس ویراستاران را کنار گذاشته‌ایم.</p>
+<p>از این کتاب‌ها فقط روایت‌هایی را آورده‌ایم که سند دارند. تنها استثنا نهج البلاغه است که سید رضی سندهایش را نیاورده؛ کنار هر بخش آن نوشته‌ایم «بدون سند».</p>
+<ul class="books" id="books2"></ul>
+<h2>سنجش راویان</h2>
+<p>رجال کشّی (گزیده شیخ طوسی)، فهرست نجاشی، و فهرست و رجال شیخ طوسی.</p>
+<h2>نظر علامه مجلسی و پدرش</h2>
+<p>درباره الکافی از مرآة العقول، به نقل از <a class="link" href="https://thaqalayn.com" target="_blank" rel="noopener noreferrer">Thaqalayn (Stichting Thaqalayn)</a> با مجوز <a class="link" href="https://creativecommons.org/licenses/by/4.0/deed.fa" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>؛ ما آن‌ها را به متن خودمان وصل و فاصله‌هایشان را درست کرده‌ایم. درباره تهذیب از ملاذ الاخیار و درباره من لا یحضره الفقیه از لوامع صاحبقرانی.</p>
+<h2>قرآن</h2>
+<p>متن آیه‌ها با متن قرآن <a class="link" href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil</a> مقایسه شده است.</p>
+<h2>ظاهر سایت</h2>
+<p>نقش کاشی‌ها با ابزار تصویرساز هوش مصنوعی گوگل ساخته شده و عکس یک بنای واقعی نیست. قلم‌ها <a class="link" href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener noreferrer">وزیرمتن</a> و <a class="link" href="https://github.com/aliftype/amiri" target="_blank" rel="noopener noreferrer">امیری</a> هستند، با <a class="link" href="/fonts/OFL.txt" target="_blank" rel="noopener noreferrer">مجوز آزاد SIL</a>.</p>
+</article>
+<article class="wrap page" id="p-privacy" hidden>
+<h1>حریم خصوصی</h1>
+<p>ماء مَعین حساب کاربری، تبلیغ و ابزار ردیابی ندارد.</p>
+<h2>سؤال شما</h2>
+<p>متن سؤال برای پیدا کردن احادیث به گوگل فرستاده می‌شود، بدون نام یا نشانی شما. خود ما سؤال را در جایی ثبت نمی‌کنیم؛ فقط برنامه پاسخ سؤال‌های اخیر را مدتی در حافظه موقت نگه می‌دارد تا سؤال تکراری دوباره فرستاده نشود، و معلوم نیست هر سؤال از چه کسی بوده است. با این حال نام و اطلاعات شخصی در سؤال ننویسید.</p>
+<h2>نشانی اینترنتی شما</h2>
+<p>برای جلوگیری از سوءاستفاده، تعداد سؤال‌های هر نشانی اینترنتی حداکثر یک روز در حافظه موقت شمرده می‌شود و ثبت نمی‌شود. شرکتی که سایت روی آن قرار دارد ممکن است مانند هر سایت دیگری نشانی بازدیدکنندگان را طبق قوانین خودش نگه دارد.</p>
+<h2>نظرهایی که می‌فرستید</h2>
+<p>اگر درباره یک حدیث نظر بدهید، شماره حدیث، متن نظر و تاریخ آن نگه داشته می‌شود؛ و اگر بگویید حدیث به سؤالتان می‌خورد یا نه، متن سؤال هم. نام و نشانی شما همراه آن نگه داشته نمی‌شود.</p>
+<h2>روی دستگاه شما</h2>
+<p>فقط این که در هر صفحه چند حدیث می‌خواهید در مرورگر خودتان ذخیره می‌شود.</p>
+</article>
+<main hidden><div class="wrap"><div id="top"><p id="lead" role="status" tabindex="-1"></p><div id="again" hidden></div><div id="sift" hidden><p class="soft" id="split"></p><p class="small warn" id="how"></p><div class="bar" id="chips" role="group" aria-label="فقط این سندها"></div>
+<div class="pick small soft"><label>سنجش سند <select id="who"><option value="us">سنجش ماء مَعین</option><option value="his">نظر علامه مجلسی و پدرش</option></select></label><label>ترتیب <select id="by"><option value="r">نزدیک‌ترین حدیث</option><option value="g">محکم‌ترین سند</option></select></label></div></div></div>
+<div id="found" hidden><div id="list"></div><nav class="pages" id="pages" aria-label="صفحه‌های نتیجه"></nav><p class="many small soft"><label>در هر صفحه <select id="size"><option value="10">۱۰ حدیث</option><option value="20">۲۰ حدیث</option><option value="50">۵۰ حدیث</option></select></label></p></div></div></main>
+<footer><div class="band"></div><div class="wall"><div class="in"><img class="logo" src="/img/logo.webp" width="512" height="512" alt="" loading="lazy"><p>ماء مَعین احادیث را پیدا می‌کند و نشان می‌دهد سندشان چقدر محکم است.</p><div class="links"><a class="plain" href="#about">درباره</a><a class="plain" href="#ratings">سنجش سند</a><a class="plain" href="#translation">ترجمه‌ها</a><a class="plain" href="#sources">منابع</a><a class="plain" href="#privacy">حریم خصوصی</a></div></div></div></footer>
+<dialog id="one" aria-labelledby="one-name"><div class="band"></div><div class="pad"><div class="one-top"><button class="link" id="back" type="button" hidden>بازگشت به حدیث قبل</button><button class="x" id="one-shut" type="button" aria-label="بستن" title="بستن">×</button></div><h2 id="one-name"></h2><div id="one-text"></div></div></dialog>
+<dialog id="d" aria-label="راهنما"><div class="band"></div><div class="pad">
+<details><summary>سند یعنی چه؟</summary><p>نام کسانی که حدیث را یکی از دیگری نقل کرده‌اند. سند مثل زنجیر است: به اندازه ضعیف‌ترین حلقه‌اش محکم است. هر کاشی کوچک یک راوی است.</p></details>
+<details id=d-signs><summary>همه راویان مورد اعتماد</summary><p>کتاب‌های قدیمی راوی‌شناسی (تا سال ۴۶۰ هجری) همه راویان را مورد اعتماد دانسته‌اند.</p></details>
+<details><summary>روشن نیست</summary><p>درباره دست‌کم یک راوی مطمئن نیستیم: نامش نیامده، ناشناس است، یا چند نفر همین نام را دارند. یعنی نمی‌دانیم، نه این که حدیث نادرست است.</p></details>
+<details><summary>راوی ضعیف دارد</summary><p>همان کتاب‌ها دست‌کم یکی از راویان را ضعیف دانسته‌اند.</p></details>
+<details><summary>چرا بعضی احادیث رتبه ما را ندارند؟</summary><p>برنامه ما سندهای الکافی، التوحید و الخصال را بررسی کرده است و سندهای کتاب‌های دیگر را هنوز نه. برای تهذیب، استبصار و من لا یحضره الفقیه می‌توانید نظر علامه مجلسی و پدرش را ببینید؛ درباره بقیه نظری از آن دو نداریم. نهج البلاغه سند ندارد، پس رتبه هم ندارد.</p></details>
+<details><summary>نظر چه کسی؟</summary><p>بالای نتیجه‌ها انتخاب کنید: «سنجش ماء مَعین» که کتاب‌های قدیمی راوی‌شناسی را دنبال می‌کند، یا علامه مجلسی (درگذشت ۱۱۱۱ هجری) در کتاب مرآة العقول درباره الکافی و ملاذ الاخیار درباره تهذیب. درباره استبصار کتابی ننوشته؛ نظر او درباره همان حدیث با همان سند در تهذیب را می‌آوریم. درباره من لا یحضره الفقیه نظر پدرش محمدتقی مجلسی (درگذشت ۱۰۷۰ هجری) را از لوامع صاحبقرانی می‌آوریم که تا پایان حج است؛ او به ندرت سندی را ضعیف می‌خواند. کلمه‌های خود او را بین «» می‌بینید؛ مثلا «ضعيف على المشهور» یعنی بنا بر نظر مشهور ضعیف است. نظرهای او درباره الکافی از <a class="link" href="https://thaqalayn.com" target="_blank" rel="noopener noreferrer">Thaqalayn (Stichting Thaqalayn)</a> با مجوز <a class="link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> گرفته شده؛ ما آن‌ها را به متن خودمان وصل و فاصله‌هایشان را درست کرده‌ایم.</p></details>
+<details><summary>همین سخن در جای دیگر</summary><p>اگر حدیثی با همین کلمات در کتاب دیگری باشد نشان می‌دهیم. «نزدیک به این» را برنامه از روی معنا پیدا کرده و گاهی اشتباه می‌کند؛ خودتان دو متن را مقایسه کنید. هیچ‌کدام رتبه خود حدیث را عوض نمی‌کند.</p></details>
+<details><summary>این برچسب‌ها چه چیزی را نمی‌گویند؟</summary><p>سند محکم به تنهایی ثابت نمی‌کند که حدیث درست است و سند ضعیف هم ثابت نمی‌کند که نادرست است.</p></details>
+<details><summary>هوش مصنوعی چه کار می‌کند؟</summary><p>احادیث نزدیک به سؤال را پیدا می‌کند. اگر درباره خود سؤال حدیثی نباشد، چند سؤال کلی‌تر درباره موقعیت‌های شبیه می‌نویسد و با آن‌ها جستجو می‌کند؛ آن سؤال‌ها را بالای نتیجه‌ها می‌بینید. درباره احادیث چیزی نمی‌نویسد، به سؤال جواب نمی‌دهد، حدیثی را حذف نمی‌کند و در رتبه سندها نقشی ندارد.  اگر هیچ حدیثی به سؤال شما نزدیک نباشد، برنامه این را می‌گوید. برای این کار سؤال شما به گوگل فرستاده می‌شود. اگر گوگل در دسترس نباشد، برنامه خودش با دقت کمتر جستجو می‌کند.</p></details>
+<details><summary>آیا همه احادیث پیدا می‌شوند؟</summary><p>نه. جستجو همیشه ۱۰۰ حدیث نزدیک‌تر را می‌آورد، حتی اگر حدیث مرتبطی نباشد، و ممکن است حدیث مهمی را پیدا نکند. هر چه جلوتر بروید احادیث از سؤال دورتر می‌شوند. اگر «محکم‌ترین سند» را انتخاب کنید، همین ۱۰۰ حدیث از نو چیده می‌شوند و شاید حدیثی بالا بیاید که کمتر به سؤال شما مربوط است.</p></details>
+<p style="margin:18px 0 0"><button class="open" id="shut" type="button">بستن</button></p></div></dialog><script>
+const $=i=>document.getElementById(i),N=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const R={supported:['همه راویان مورد اعتمادند','good',0],'likely supported':['راویان احتمالا مورد اعتمادند','good',1],open:['روشن نیست','mid',2],none:['برنامه ما هنوز سند این کتاب را بررسی نکرده','none',2.5],chainless:['بدون سند؛ نویسنده کتاب سندها را نیاورده است','none',2.6],'likely weak':['احتمالا راوی ضعیف دارد','bad',3],weak:['راوی ضعیف دارد','bad',4]};
+const Y={'not named':'نام یک راوی نیامده','not read':'بخشی از سند را نتوانستیم بخوانیم','disputed':'درباره یک راوی اختلاف است','likely disputed':'درباره یک راوی احتمالا اختلاف است','unclear who':'معلوم نیست یک راوی دقیقا کیست','unknown':'کتاب‌ها درباره یک راوی نظری نداده‌اند','open':'وضع یک راوی روشن نیست','praised':'یک راوی ستایش شده ولی «مورد اعتماد» گفته نشده','beginning missing':'اول سند نیامده','no Imam named':'سند به امام نمی‌رسد یا نامش روشن نیست','no chain':'سند ندارد','two chains':'دو سند با هم آمده و دست‌کم یکی راوی ضعیف دارد'};
+const G={trusted:['مورد اعتماد','good'],'likely trusted':['احتمالا مورد اعتماد','good'],weak:['ضعیف','bad'],'likely weak':['احتمالا ضعیف','bad'],disputed:['مورد اختلاف','mid'],'likely disputed':['احتمالا مورد اختلاف','mid'],'unclear who':['معلوم نیست کدام شخص','mid'],unknown:['ناشناخته','mid'],praised:['ستایش شده، نه «مورد اعتماد»','mid'],open:['روشن نیست','mid'],'not read':['خوانده نشد','mid']};
+const FILTERS=[['all','همه'],['good','سند مورد اعتماد'],['mid','روشن نیست'],['bad','سند ضعیف'],['none','بررسی نشده']],TRY=['اگر پولی در راه پیدا کنم چه کنم؟','با پدر و مادرم چگونه رفتار کنم؟','نماز مسافر چگونه است؟','دروغ گفتن برای آشتی دادن'];
+const BOOKS=[['الکافی','شیخ کلینی',15239,1],['تهذیب الاحکام','شیخ طوسی',14002],['من لا یحضره الفقیه','شیخ صدوق',5912,2],['الاستبصار','شیخ طوسی',5523],['الخصال','شیخ صدوق',1255,1],['التوحید','شیخ صدوق',576,1],
+ ['المحاسن','احمد برقی',2566],['بصائر الدرجات','محمد بن حسن صفار',1848],['الامالی','شیخ طوسی',1493],['علل الشرائع','شیخ صدوق',1413],['قرب الاسناد','عبدالله بن جعفر حمیری',1370],['الامالی','شیخ صدوق',1013],['عیون اخبار الرضا','شیخ صدوق',957],['ثواب الاعمال','شیخ صدوق',777],['نهج البلاغه','سید رضی',776,3],['معانی الاخبار','شیخ صدوق',769],['کامل الزیارات','ابن قولویه',767],['بشارة المصطفی','عمادالدین طبری',568],['کمال الدین','شیخ صدوق',567],['دلائل الامامة','منسوب به ابن جریر طبری شیعی',517],['الغیبة','نعمانی',473],['قصص الانبیاء','قطب‌الدین راوندی',408],['الغیبة','شیخ طوسی',387],['الامالی','شیخ مفید',384],['النوادر','احمد اشعری',375],['عقاب الاعمال','شیخ صدوق',311],['الزهد','حسین بن سعید',277],['مختصر البصائر','حسن بن سلیمان حلی',233],['صحیفة الرضا','روایت از امام رضا (ع)',227],['مستطرفات السرائر','ابن ادریس حلی',211],['کفایة الاثر','خزاز قمی',190],['الامامة و التبصرة','علی بن بابویه، پدر شیخ صدوق',164],['نوادر المعجزات','منسوب به ابن جریر طبری شیعی',163],['فضائل الاشهر الثلاثة','شیخ صدوق',158],['طب الائمة','پسران بسطام',134],['المزار','شیخ مفید',114],['مئة منقبة','ابن شاذان قمی',84],['فرحة الغری','عبدالکریم بن طاووس',83],['فضل زیارة الحسین','ابن شجری',80],['فضائل الشیعة','شیخ صدوق',42],['الاربعون حدیثا','منتجب‌الدین',42],['مسند الرضا','داود بن سلیمان غازی',38],['فضل الکوفة و مساجدها','ابن مشهدی',37],['صفات الشیعة','شیخ صدوق',36],['الاربعون حدیثا','شهید اول',36]],PUBLIC='public'in document.documentElement.dataset,API=document.documentElement.dataset.api||'';if(API)fetch(API+'/ready').catch(()=>{});      // wakes a sleeping server while the question is being written
+const el=(t,c,...x)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...x);return e};
+const btn=(c,t,f)=>{const b=el('button',c,t);b.type='button';b.onclick=()=>f(b);return b};
+const tile=(c,t)=>{const i=el('i','t '+c);if(t)i.title=t;return i};
+const tone=s=>{const g=s.men.map(m=>G[m.grade][1]);return g.includes('good')?'good':!g.length||g.includes('mid')?'mid':'bad'};      // side by side the best one carries the step, as in the rating
+const label=h=>h.rating=='none'?'هنوز بررسی نکرده':R[h.rating][0]+(h.rating=='open'?': '+Y[h.why]:''),at=h=>(h.name||h.book)+(h.volume?`، جلد ${N(h.volume)}`:'')+(h.page?`، صفحه ${N(h.page)}`:''),place=h=>at(h)+(h.number?`، حدیث ${N(h.number)}`:'');
+const HIS={good:'معتبر می‌داند',mid:'روشن یا کامل نمی‌داند',bad:'ضعیف می‌داند'};
+let who='us';      // whose rating colours, filters and sorts: us or his
+const hisTone=h=>h.his?h.his.tone:'none',toneOf=h=>who=='us'?R[h.rating][1]:hisTone(h),rank=h=>who=='us'?R[h.rating][2]:{good:0,mid:1,none:2,bad:3}[hisTone(h)];
+const hisSays=h=>h.his?`${HIS[h.his.tone]}: «${h.his.words}»`:'نظری از او نداریم',both2=h=>`سنجش ماء مَعین: ${label(h)}؛ ${h.his_by}: ${hisSays(h)}`;
+function source(h){if(!h.his.url)return el('span','soft small',`(${h.his_book}${h.his.place?'، '+N(h.his.place):''})`);const a=el('a','link small','منبع');a.href=h.his.url;a.target='_blank';a.rel='noopener noreferrer';return a}
+const go=x=>btn('link go',at(x),()=>peek(x));
+// a hadith named under another one opens in a window over the page, so the reader's place in the results is kept; its own links open in the same window, with a way back
+const seen=[];let asked=0;
+async function peek(x,back){
+ const w=$('one'),me=++asked,hold=el('p','soft','در حال باز کردن');if(!back)seen.push(x);$('back').hidden=seen.length<2;$('one-name').textContent=place(x);$('one-text').replaceChildren(hold);if(!w.open)w.showModal();w.scrollTop=0;
+ let h=null,many;try{const r=await fetch(API+'/cards',{method:'POST',body:new URLSearchParams({q:at_.q,id:x.id})});many=r.status==429;if(r.ok)[h]=await r.json()}catch{}
+ if(me!=asked||!w.open)return;if(!h){hold.textContent=many?'امروز احادیث زیادی باز کرده‌اید. فردا دوباره می‌توانید ادامه دهید.':'این حدیث باز نشد. اینترنت خود را ببینید و دوباره امتحان کنید.';return}
+ const c=el('p','small soft',h.chapter||h.book);c.lang='ar';$('one-text').replaceChildren(c,body(h))}
+function kin(h){      // the same words, or the same meaning, elsewhere. It stands beside the rating and never changes it
+ const b=el('div','kin'),known=x=>toneOf(x)!='none',strong=x=>known(x)&&known(h)&&toneOf(x)=='good'&&toneOf(h)!='good';
+ if(h.again.some(strong))b.append(el('p','up','✓ همین سخن با سندی محکم‌تر هم آمده است.'));else if(h.like.some(x=>strong(x)&&!x.differs))b.append(el('p','up','✓ حدیثی نزدیک به این، با سندی محکم‌تر هم آمده است.'));
+ if(h.again.length)b.append(el('p','','همین سخن در جای دیگر:'),el('ul','',...h.again.map(x=>el('li','',go(x),'، '+both2(x),x.quotes||h.quotes&&x.name=='الکافی'?el('span','soft',' (نویسنده از خود الکافی نقل کرده؛ شاهد جدا نیست)'):x.same?el('span','soft',' (همان سند؛ شاهد جدا نیست)'):''))));
+ if(h.other.length)b.append(el('p','','همین سخن در کتاب‌های دیگر (شاید از همان سند باشد):'),el('ul','',...h.other.map(x=>el('li','',el('b','',at(x)),x.copy?el('span','soft',' (از خود الکافی نقل کرده؛ شاهد جدا نیست)'):''))));
+ if(h.like.length){const l=el('div','',...h.like.map(x=>{const t=el('p','ar',x.text);t.lang='ar';return el('div','near',el('p','',go(x),'، '+both2(x)),x.differs?el('p','warn','این دو در «نه» و «نیست» فرق دارند و شاید حکمشان یکی نباشد.'):'',t,x.fa.length?farsi(x):'')}));l.hidden=true;
+  const o=btn('link',`${N(h.like.length)} حدیث نزدیک به این`,()=>{l.hidden=!l.hidden;o.setAttribute('aria-expanded',!l.hidden)});o.setAttribute('aria-expanded',false);b.append(o,l)}
+ return b.childNodes.length?b:''}
+const from=t=>!t.place?`${t.name}، با هوش مصنوعی`:`${t.name}، ${N(t.place.replace(/ج (\d+) , ص (\d+)/g,'جلد $1، صفحه $2'))}`;
+function farsi(h){      // a human translation, with the translator and the printed page; the reader may change the translator
+ const b=el('div','fa');if(!h.fa.length){b.append(el('p','soft small','این حدیث هنوز به فارسی ترجمه نشده است.'));return b}
+ const t=el('p'),by=el('div','by'),src=el('span'),note=el('p','note'),wide=el('span','warn','این ترجمه بخشی بیشتر از این حدیث را در بر دارد.'),lent=el('span','warn'),more=btn('link','همه ترجمه',b=>{b.textContent=t.classList.toggle('open-all')?'کوتاه کن':'همه ترجمه'});
+ const show=x=>{h.shown=x;t.textContent=x.text;t.classList.remove('open-all');t.classList.toggle('long',x.text.length>900);more.hidden=x.text.length<=900;more.textContent='همه ترجمه';src.textContent=(x.place?'ترجمه: ':'')+from(x);note.textContent=x.note?'یادداشت: '+x.note:'';note.hidden=!x.note;wide.hidden=!x.wider;lent.hidden=!x.lent;lent.textContent=`ترجمه همین سخن در ${x.lent} است؛ شاید یکی دو کلمه فرق داشته باشد.`};
+ b.append(t,more,note,by);by.append(src);if(h.fa.length>1){const s=el('select');s.setAttribute('aria-label','مترجم');h.fa.forEach((x,i)=>{const o=el('option','',x.name);o.value=i;s.append(o)});s.onchange=()=>show(h.fa[s.value]);by.append(s)}by.append(wide,lent);show(h.fa[0]);return b}
+const better=h=>[...h.again,...h.like.filter(x=>!x.differs)].some(x=>toneOf(x)=='good'&&!['good','none'].includes(toneOf(h)));
+const fold=x=>{const f=el('div','fold',el('div','',x));return f};
+function card(h,n){      // one result: where it stands, the part that fits the question best, and its chain as a row of tiles. The button opens the whole hadith in its place
+ const p=h.part||(h.fa.length?{text:h.fa[0].text,fa:true}:{text:h.text}),a=el('article'),t=el('p','snip'+(p.fa?'':' ar'),(p.later?'… ':'')+p.text.replace(/\s*\*{3}\s*$/,'')),us=who=='us',c=toneOf(h);if(!p.fa)t.lang='ar';a.style.setProperty('--i',Math.min(n,9));
+ const says=us?R[h.rating][0]+(h.rating=='open'?'؛ '+Y[h.why]:''):h.his?`${h.his_by}: ${HIS[h.his.tone]}`:'نظری از او نداریم';
+ const row=us&&h.rating!='none'&&h.men.length?el('span','chain',...h.men.map(s=>tile(tone(s),s.words))):tile(c);if(us)row.setAttribute('aria-hidden',true);
+ const chapter=el('span','',h.chapter||h.book);chapter.lang='ar';
+ const src=el('h2','src',el('b','',h.name||h.book),' ',[h.volume&&`جلد ${N(h.volume)}`,h.page&&`صفحه ${N(h.page)}`,h.number&&`حدیث ${N(h.number)}`].filter(Boolean).join('، ')),short=fold(t),whole=el('div','fold');short.classList.add('on');whole.inert=true;let full=false;
+ const turn=()=>{if(!whole.firstChild){whole.append(el('div','',body(h)));whole.offsetHeight}full=!full;a.classList.toggle('opened',full);whole.classList.toggle('on',full);short.classList.toggle('on',!full);whole.inert=!full;short.inert=full;o.textContent=full?'':'متن کامل و سند';o.classList.toggle('shut',full);full?o.setAttribute('aria-label',o.title='بستن حدیث'):(o.removeAttribute('aria-label'),o.title='');o.setAttribute('aria-expanded',full);if(!full&&a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start',behavior:'smooth'})};
+ const o=btn('open','متن کامل و سند',turn);o.setAttribute('aria-expanded',false);t.onclick=()=>{if(!getSelection().toString())turn()};
+ a.append(src,h.about?el('p','soft small','برای: '+h.about):'',short,whole,el('div','foot',el('div','sound',row,el('b',c,says),better(h)?el('span','up','✓ با سندی محکم‌تر هم آمده'):''),o));a.firstChild.append(el('br'),el('span','small',chapter));return a}
+function body(h){
+ const a=el('div'),t=el('p','ar',h.text),us=who=='us',v=el('div','verdict '+toneOf(h)),men=el('ol','men'),box=el('div','framed',t);t.lang='ar';
+ const pair=el('div',h.fa.length?'pair':'',farsi(h));a.append(pair);if(h.filled)box.prepend(el('p','soft small','متن از نسخه علامه مجلسی است، چون نسخه ما اینجا ناقص است.'));
+ if(h.text.length>620){t.classList.add('long');box.append(btn('link','همه متن عربی',b=>{b.textContent=t.classList.toggle('open-all')?'کوتاه کن':'همه متن عربی'}))}
+ pair.append(box);
+ if(us&&h.rating!='none'&&h.men.length){const c=el('span','chain',...h.men.map(s=>tile(tone(s),s.words)));c.setAttribute('aria-hidden',true);v.append(c)}
+ if(us)v.append(el('p','',el('b',toneOf(h),R[h.rating][0]),h.rating=='open'?'؛ '+Y[h.why]:''));else v.append(h.his?el('p','',h.his_by+' سند را ',el('b',toneOf(h),HIS[h.his.tone]),`: «${h.his.words}» `,source(h)):el('p','',`از ${h.his_by} درباره این حدیث نظری نداریم.`));
+ if(us&&h.weakest.length)v.append(el('p','small','ضعیف‌ترین حلقه: '+h.weakest.join('، ')));if(!us||h.his)v.append(el('p','soft small',us?h.his_by+': '+hisSays(h):'سنجش ماء مَعین: '+label(h)));a.append(v,kin(h));
+ h.men.forEach(s=>{const w=el('div'),g=el('span','g '+tone(s));
+  if(!s.men.length){w.append(s.words);g.append('نام نیامده')}
+  s.men.forEach((m,i)=>{w.append(i?' و ':'',m.name);if(m.man&&m.man!=m.name.replace(/^ابن /,'بن '))w.append(el('small','','یعنی '+m.man));g.append(i?'، ':'',G[m.grade][0])});
+  men.append(el('li','',tile(tone(s)),w,g))});
+ const men_=w=>h.men.length?`${w} ${N(h.men.length)} حلقه سند`:w+' سند',c=el('p','ar',h.chain||'سند ندارد'),full=fold(el('div','',men,c));c.lang='ar';full.inert=true;
+ const show=btn('open',men_('نمایش'),b=>{const on=full.classList.toggle('on');full.inert=!on;b.textContent=men_(on?'پنهان کردن':'نمایش');b.setAttribute('aria-expanded',on)});show.setAttribute('aria-expanded',false);
+ a.append(el('div','acts',show,btn('link','کپی با نشانی',async b=>{try{await navigator.clipboard.writeText(`${h.shown?`${h.shown.text}\n(ترجمه: ${from(h.shown)})\n\n`:''}${h.text}\n\n${place(h)}\nسند: ${both2(h)}`);b.textContent='کپی شد'}catch{b.textContent='کپی نشد'}setTimeout(()=>b.textContent='کپی با نشانی',1500)})),full,say(h));return a}
+// a visitor's word on this hadith: only kept for reading, it changes nothing by itself (feedback.py)
+const tell=async x=>{try{return (await fetch(API+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})).status}catch{return 0}};
+const SENT={200:'ممنون. نظرتان ثبت شد.',429:'امروز نظرهای زیادی فرستاده شده. لطفا فردا دوباره بفرستید.'};
+function say(h){
+ const q=(at_.q||'').trim(),out=el('p','soft small'),row=el('div','row'),box=el('div','say',row);out.setAttribute('role','status');
+ const send=async(x,b)=>{for(const y of b)y.disabled=true;const r=await tell({id:h.id,...x});out.textContent=SENT[r]||'فرستاده نشد. دوباره امتحان کنید.';if(r!=200)for(const y of b)y.disabled=false;return r==200};
+ const fit=[['بله',true],['نه',false]].map(([t,v])=>btn('chip',t,async b=>{if(await send({about:'result',fits:v,question:q},fit))b.setAttribute('aria-pressed',true)}));
+ row.append(el('span','','این حدیث به سؤال شما می‌خورد؟'),...fit,el('span','gap'));
+ if(h.fa[0]?.by=='ours'){
+  const area=t=>{const a=el('textarea');a.maxLength=1000;a.rows=2;return [el('label','',t,a),a]},[l1,wrong]=area('کجای ترجمه اشکال دارد؟'),[l2,better]=area('ترجمه پیشنهادی شما، اگر دارید'),f=fold(el('div','',l1,l2,el('p','soft small','نام و اطلاعات شخصی ننویسید. نظرها خوانده می‌شوند، ولی خودبه‌خود چیزی را عوض نمی‌کنند.')));f.inert=true;
+  const go=btn('open','فرستادن',async()=>{if(!wrong.value.trim()&&!better.value.trim()){wrong.focus();return}if(await send({about:'translation',wrong:wrong.value,better:better.value},[go])){show(false);open.disabled=true}});f.firstChild.append(go);
+  const show=on=>{f.classList.toggle('on',on);f.inert=!on;open.setAttribute('aria-expanded',on);if(on)wrong.focus({preventScroll:true})},open=btn('link','ترجمه اشکال دارد؟',()=>show(!f.classList.contains('on')));open.setAttribute('aria-expanded',false);row.append(open);box.append(f)}
+ box.append(out);return box}
+const HOW=d=>d.by!='google'?'گوگل در دسترس نبود؛ این نتیجه‌ها از جستجوی ساده‌تر خود برنامه است.':d.want&&!d.far&&d.fits==null?'این بار هوش مصنوعی نتیجه‌ها را مرتب نکرد؛ ترتیب از خود جستجو است.':'';
+// The address after # holds the question and the page, so the browser's back button works; that part never leaves the browser.
+let at_={},data=null,run=0;const kept=new Map(),SIZES=['10','20','50'];
+const address=o=>'#'+new URLSearchParams(Object.entries({...at_,...o}).filter(([,v])=>v)),word=q=>/\p{L}\p{M}*\p{L}/u.test(q);
+const near=()=>!!(data.wider||[]).length;      // nothing on the question itself, so the hadith answer broader questions that the AI wrote
+const fits=k=>data.hits.filter(h=>k=='all'||toneOf(h)==k);
+function show(){      // draws the page of results that the address names
+ const only=at_.f&&fits(at_.f).length?at_.f:'all',A=fits(only),n=+$('size').value,g=at_.o=='g';if(g)A.sort((a,b)=>rank(a)-rank(b));const F=A.filter(h=>h.fa.length),L=[...F,...A.filter(h=>!h.fa.length)],last=Math.max(1,Math.ceil(L.length/n)),p=Math.min(Math.max(1,parseInt(at_.p)||1),last),ar=L.length-F.length;
+ const late=L.slice((p-1)*n,p*n).filter(h=>h.later);if(late.length)return whole(late);
+ $('lead').textContent=(near()?'درباره خود این سؤال حدیثی پیدا نشد. این احادیث درباره موقعیت‌های شبیه آن‌اند':data.far||data.fits===0?`نزدیک‌ترین ${N(data.hits.length)} حدیث، که احتمالا به سؤال شما مربوط نیستند`:g?`از ${N(data.hits.length)} حدیث نزدیک به سؤال، محکم‌ترین سندها اول`:`${N(data.hits.length)} حدیث نزدیک به سؤال شما`)+(p>1?`؛ صفحه ${N(p)}`:'');
+ $('how').textContent=near()?'جستجو با این سؤال‌های کلی‌تر انجام شد که هوش مصنوعی نوشته است: '+data.wider.map(w=>`«${w}»`).join('، ')+'. احادیث و ترجمه‌ها از خود کتاب‌هاست. ببینید به وضع شما می‌خورند یا نه.':HOW(data);$('how').className='small '+(near()?'soft':'warn');$('how').hidden=!$('how').textContent;$('by').value=g?'g':'r';
+ $('chips').replaceChildren(...FILTERS.filter(([k])=>fits(k).length).map(([k,t])=>{const b=btn('chip','',()=>{change({f:k=='all'?'':k});$('chips').querySelector('[aria-pressed=true]').focus()});b.append(k=='all'?'':tile(k),t,el('span','n',N(fits(k).length)));b.setAttribute('aria-pressed',only==k);return b}));
+ const first=Math.floor(F.length/n)+1,jump=()=>{const go=()=>$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});if(p==first)go();else{toArabic=true;location.hash=address({p:first>1?first:''})}};
+ $('split').replaceChildren(...F.length&&ar?[`${N(F.length)} حدیث با ترجمه فارسی، و بعد `,btn('link',`${N(ar)} حدیث که هنوز فقط عربی است`,jump)]:ar?['این احادیث هنوز به فارسی ترجمه نشده‌اند.']:[]);$('split').hidden=!ar;
+ const out=[];L.slice((p-1)*n,p*n).forEach((h,k)=>{if(F.length&&(p-1)*n+k==F.length)out.push(el('div','arabic',el('h2','','فقط به عربی'),el('p','soft',`این ${N(ar)} حدیث هم به سؤال شما نزدیک است، ولی هنوز ترجمه نشده‌اند.`)));out.push(card(h,k))});
+ $('list').className='fresh';$('list').replaceChildren(...out);
+ const to=(k,t)=>{const a=el('a','',t);a.href=address({p:k>1?k:''});if(k==p&&t==N(k))a.setAttribute('aria-current','page');return a},from=Math.max(1,Math.min(p-2,last-4));
+ $('pages').replaceChildren(...last<2?[]:[p>1?to(p-1,'قبلی'):'',...Array.from({length:Math.min(5,last)},(_,i)=>to(from+i,N(from+i))),p<last?to(p+1,'بعدی'):'']);
+ $('found').hidden=$('sift').hidden=false;$('again').hidden=true}
+async function whole(late){      // the open site sends the first page of results whole; the others when their page is opened
+ const me=run,q=at_.q.trim().slice(0,400),W=data.wider||[],u=new URLSearchParams({q});for(const b of W)u.append('b',b);for(const h of late)u.append('id',h.id+(h.about?'|'+W.indexOf(h.about):''));
+ document.body.classList.add('busy');let d,many;try{const r=await fetch(API+'/cards',{method:'POST',body:u});many=r.status==429;if(!r.ok)throw 0;d=new Map((await r.json()).map(h=>[h.id,h]))}catch{}
+ if(me!=run)return;document.body.classList.remove('busy');if(!d||late.some(h=>!d.has(h.id)))return instead(many?'امروز احادیث زیادی باز کرده‌اید. فردا دوباره می‌توانید ادامه دهید.':'این صفحه باز نشد. اینترنت خود را ببینید و دوباره امتحان کنید.','دوباره',show);
+ for(const h of late){delete h.later;Object.assign(h,d.get(h.id))}show()}
+const change=o=>{Object.assign(at_,o,{p:''});history.replaceState(null,'',address({}));show()};      // another filter or order: first page, no new step for the back button
+function instead(t,b,f){$('lead').textContent=t;$('again').replaceChildren(btn('open',b,f));$('again').hidden=false;$('found').hidden=$('sift').hidden=true}
+const smooth=f=>{if(!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return f();
+ return new Promise(ok=>{let done;const go=()=>{if(!done){done=true;f();ok()}};setTimeout(go,300);const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{})})};      // a tab nobody is looking at never starts the animation: then change without it
+/* the front page is a tiled pool seen from above: the wall and the name lie under water, and a few goldfish swim over them. Without WebGL, or when the visitor's device asks for less motion, the still picture stays */
+const pool=(()=>{const wall=document.querySelector('header .wall'),img=document.querySelector('#panel img'),still=matchMedia('(prefers-reduced-motion:reduce)');let c,g,A,B,buf,tex,on=false,seen=true,last=0,T=0,W=0,H=0,D=1,F=[],R=[],box={},raf=0;
+ const VS='attribute vec4 a;varying vec2 p,q;uniform vec2 S;void main(){p=a.xy;q=a.zw;gl_Position=vec4(a.x/S.x*2.-1.,1.-a.y/S.y*2.,0,1);}';
+ const WATER=`precision highp float;varying vec2 p,q;uniform float t;uniform vec4 r[4];
+ vec2 h(vec2 c){vec3 k=fract(c.xyx*vec3(.1031,.103,.0973));k+=dot(k,k.yzx+33.33);return fract((k.xx+k.yz)*k.zy);}
+ float cell(vec2 x,float s){vec2 n=floor(x),f=fract(x);float m=1.,m2=1.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o=vec2(float(i),float(j)),d=o+.5+.42*sin(s+6.283*h(n+o))-f;float e=length(d);if(e<m){m2=m;m=e;}else m2=min(m2,e);}return m2-m;}
+ vec2 bend(vec2 x){vec2 b=vec2(sin(x.y*.021+t*.9)+.6*sin(x.x*.017-x.y*.012+t*.63),cos(x.x*.019-t*.8)+.6*cos(x.y*.023+x.x*.009-t*.71));for(int i=0;i<4;i++){float a=t-r[i].z;if(r[i].w>0.&&a<3.2){vec2 d=x-r[i].xy;float l=length(d)+.01,k=(l-a*105.)/15.;b+=d/l*sin(k*3.)*exp(-k*k)*3.2*exp(-a*1.3);}}return b;}
+ float light(vec2 x){vec2 w=x*.0085+.3*vec2(sin(x.y*.014+t*.4)+.4*sin(x.y*.037-t*.6),cos(x.x*.015-t*.35)+.4*cos(x.x*.033+t*.5));float a=1.-smoothstep(0.,.24,cell(w,t*.55)),b=1.-smoothstep(0.,.34,cell(w*1.6+7.,-t*.43));float k=.5+.5*sin(x.x*.0071+t*.21+1.7*sin(x.y*.0063-t*.17));return (a*b*1.1+a*a*.22+b*b*.1)*(.3+.9*k);}`;
+ const GROUND=WATER+`uniform sampler2D w;uniform vec2 S;void main(){vec2 b=bend(p);vec3 c=texture2D(w,clamp((p+b*.8)/S,.001,.999)).rgb;float l=light(p+b*3.);gl_FragColor=vec4(c*(1.+.4*l)+vec3(.55,.85,.8)*l*.03,1);}`;
+ const FISH=WATER+`uniform sampler2D f;uniform float dark,fin;void main(){vec2 k=q;k.x+=max(0.,abs(q.y-.5)-.3)*fin;if(dark>0.){float a=texture2D(f,k,3.6).a;gl_FragColor=vec4(vec3(0,.06,.08)*a*dark,a*dark);return;}vec4 c=texture2D(f,k);float l=light(p+bend(p)*4.);c.rgb*=.9+.3*l;c.rgb=mix(c.rgb,vec3(.02,.3,.34)*c.a,.05);gl_FragColor=c;}`;
+ const program=fs=>{const o=g.createProgram();for(const [k,s] of [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,fs]]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(o,h)}g.bindAttribLocation(o,0,'a');g.linkProgram(o);const m={};return {use(){g.useProgram(o);return this},u:n=>m[n]??=g.getUniformLocation(o,n)}};
+ const load=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=src});
+ const texture=i=>{let s=i;const max=g.getParameter(g.MAX_TEXTURE_SIZE);{const p2=v=>Math.min(max,2**Math.ceil(Math.log2(v))),k=document.createElement('canvas');k.width=p2(i.naturalWidth);k.height=p2(i.naturalHeight);k.getContext('2d').drawImage(i,0,0,k.width,k.height);s=k}const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.generateMipmap(g.TEXTURE_2D);for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);return x};      // powers of two: WebGL makes smaller copies of nothing else
+ const size=()=>{const o=wall.getBoundingClientRect(),i=img.getBoundingClientRect(),f=$('f').getBoundingClientRect();W=o.width;H=o.height;D=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(W*D)||c.height!=Math.round(H*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}box={x:i.left-o.left,y:i.top-o.top,w:i.width,h:i.height,bar:f.top-o.top+12};floor()};
+ /* everything that lies on the floor, drawn once at the screen's own sharpness: tiles, name, stars, and search bar. The real buttons and words stay above it, unseen, for hands, keyboards and screen readers */
+ const at=e=>{const o=wall.getBoundingClientRect(),r=e.getBoundingClientRect();return [r.left-o.left,r.top-o.top,r.width,r.height]};
+ function floor(){const k=document.createElement('canvas'),x=k.getContext('2d'),I=tex.pic,cover=innerWidth<=620?480:600,tall=cover*750/900;k.width=c.width;k.height=c.height;x.scale(k.width/W,k.height/H);x.imageSmoothingQuality='high';
+  const tiles=(z,a)=>{z.globalAlpha=a;for(let i=(W-cover)/2%cover-cover;i<W;i+=cover)for(let j=(H-tall)/2%tall-tall;j<H;j+=tall)z.drawImage(I.wall,i,j,cover,tall);z.globalAlpha=1};tiles(x,1);
+  const {x:u,y:v,w,h}=box;x.save();x.shadowColor='#03202699';x.shadowBlur=26*D;x.shadowOffsetY=8*D;x.fillStyle='#7f8a78';x.fillRect(u-7,v-7,w+14,h+14);x.restore();x.fillStyle='#0a4750';x.fillRect(u-5.5,v-5.5,w+11,h+11);x.drawImage(I.name,u,v,w,h);
+  for(const [n,e] of [['star-flower','a.star'],['star-tiles','button.star']])x.drawImage(I[n],...at(document.querySelector(e+' img')));
+  const [fx,fy,fw,fh]=at($('f')),e=parseFloat(getComputedStyle($('f')).borderLeftWidth),bw=I.bar.naturalWidth,bh=I.bar.naturalHeight;x.drawImage(I.bar,0,0,144,bh,fx,fy,e,fh);x.drawImage(I.bar,bw-144,0,144,bh,fx+fw-e,fy,e,fh);x.drawImage(I.bar,144,0,bw-288,bh,fx+e-.3,fy,fw-2*e+.6,fh);x.globalCompositeOperation='multiply';x.drawImage(I.lens,...at(document.querySelector('#go img')));x.globalCompositeOperation='source-over';
+  g.bindTexture(g.TEXTURE_2D,tex.floor??=g.createTexture());g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,k);for(const [a,m] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,a,m)}
+ const rnd=(a,b)=>a+Math.random()*(b-a),turn=a=>Math.atan2(Math.sin(a),Math.cos(a));
+ const stock=()=>{const n=W<700?3:4,L=W<700?74:104;F=Array.from({length:n},(_,i)=>({k:i%tex.fish.length,L:L*rnd(.82,1.14),x:i%2?rnd(.02,.12)*W:rnd(.88,.98)*W,y:box.bar*(.12+.72*i/n),a:rnd(-3,3),v:18,w:0,ph:rnd(0,9),kick:rnd(0,2),aim:0,fear:0,bent:0}))};
+ function swim(f,dt){f.kick-=dt;f.fear=Math.max(0,f.fear-dt);if(f.kick<0){f.kick=f.fear?.25:rnd(1.4,4);f.v+=f.fear?f.L*1.1:f.L*rnd(.18,.42);f.aim+=rnd(-.7,.7)}
+  f.v+=((f.fear?f.L*1.2:f.L*.2)-f.v)*dt*(f.fear?1.2:.7);let ax=Math.cos(f.aim)*.6,ay=Math.sin(f.aim)*.6;const m=f.L*.75,push=(d,x,y)=>{if(d>0){ax+=x*d*2.4;ay+=y*d*2.4}};
+  push((m-f.x)/m,1,0);push((f.x-W+m)/m,-1,0);push((m*.7-f.y)/m,0,1);push((f.y-box.bar+m*.95)/m*1.8,0,-1);
+  const hx=f.x+Math.cos(f.a)*f.L*.45,hy=f.y+Math.sin(f.a)*f.L*.45,nx=(hx-box.x-box.w/2)/(box.w*.43),ny=(hy-box.y-box.h*.5)/(box.h*.38),r=Math.hypot(nx,ny)||.01;push((1.22-r)*3.4,nx/r,ny/r);      /* around the name, never over it; and above the search bar */
+  for(const o of F)if(o!=f){const d=Math.hypot(f.x-o.x,f.y-o.y)||1;push(1-d/(f.L*1.1),(f.x-o.x)/d,(f.y-o.y)/d)}
+  const want=turn(Math.atan2(ay,ax)-f.a),lim=f.fear?4:1.15;f.w+=(Math.max(-lim,Math.min(lim,want*1.5))-f.w)*dt*2.4;f.a+=f.w*dt;if(Math.abs(want)>1)f.aim=f.a+want;f.bent+=(f.w-f.bent)*dt*3;f.x+=Math.cos(f.a)*f.v*dt;f.y+=Math.sin(f.a)*f.v*dt;f.ph+=dt*(1.6+f.v/f.L*9)}
+ const N=26,mesh=new Float32Array((N+1)*2*4);
+ function body(f,dx,dy,grow){const amp=.1+Math.min(.34,f.v/f.L*.36),half=f.L*tex.fish[f.k].r/2*grow,step=f.L*grow/N;let x=f.x+dx+Math.cos(f.a)*f.L*.38,y=f.y+dy+Math.sin(f.a)*f.L*.38;for(let i=0;i<=N;i++){const s=i/N,a=f.a+amp*(.1+1.15*s*s)*Math.sin(f.ph-s*4.6)-f.bent*.55*s*s*1.3,sx=Math.sin(a),cx=Math.cos(a);mesh.set([x+sx*half,y-cx*half,1-s,0,x-sx*half,y+cx*half,1-s,1],i*8);x-=cx*step;y-=sx*step}g.bufferData(g.ARRAY_BUFFER,mesh,g.STREAM_DRAW);g.drawArrays(g.TRIANGLE_STRIP,0,(N+1)*2)}
+ const rings=new Float32Array(16);
+ function draw(){g.viewport(0,0,c.width,c.height);rings.fill(0);R.forEach((r,i)=>rings.set([r.x,r.y,r.t,1],i*4));
+  A.use();g.uniform2f(A.u('S'),W,H);g.uniform1f(A.u('t'),T);g.uniform4fv(A.u('r'),rings);g.bindTexture(g.TEXTURE_2D,tex.floor);g.disable(g.BLEND);g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,0,0,W,0,1,0,0,H,0,1,W,H,1,1]),g.STREAM_DRAW);g.drawArrays(g.TRIANGLE_STRIP,0,4);
+  B.use();g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.uniform2f(B.u('S'),W,H);g.uniform1f(B.u('t'),T);g.uniform4fv(B.u('r'),rings);for(const dark of [.6,0]){g.uniform1f(B.u('dark'),dark);for(const f of F){g.bindTexture(g.TEXTURE_2D,tex.fish[f.k].x);g.uniform1f(B.u('fin'),-.12+.3*Math.sin(f.ph*.55));dark?body(f,f.L*.13,f.L*.26,1.03):body(f,0,0,1)}}}
+ function frame(now){raf=0;if(!on||!seen||document.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;for(const f of F)swim(f,dt);draw();raf=requestAnimationFrame(frame)}
+ const run=()=>{if(on&&seen&&!document.hidden&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+ async function start(){try{c=document.createElement('canvas');c.id='pool';c.setAttribute('aria-hidden','true');g=c.getContext('webgl',{alpha:false,antialias:true,powerPreference:'low-power'});if(!g)return;const N=['wall','name','bar','lens','star-flower','star-tiles','fish-1','fish-2','fish-3','fish-4'],I=await Promise.all(N.map(n=>load(`/img/${n}.webp`)));A=program(GROUND);B=program(FISH);buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,4,g.FLOAT,false,0,0);tex={pic:Object.fromEntries(N.map((n,i)=>[n,I[i]])),fish:I.slice(6).map(i=>({x:texture(i),r:i.naturalHeight/i.naturalWidth}))};
+   wall.prepend(c);size();stock();const fit=new ResizeObserver(()=>{if(on)size();run()});fit.observe(wall);fit.observe($('f'));new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(wall);document.addEventListener('visibilitychange',run);c.addEventListener('webglcontextlost',()=>{on=false;document.body.classList.remove('pool')});
+   wall.addEventListener('pointerdown',e=>{if(!on||e.target.closest('form,a[href="#about"],button'))return;const o=wall.getBoundingClientRect(),x=e.clientX-o.left,y=e.clientY-o.top;R=[...R.filter(r=>T-r.t<3.2),{x,y,t:T}].slice(-4);for(const f of F){const d=Math.hypot(f.x-x,f.y-y);if(d<150){f.fear=1.1;f.kick=0;f.aim=Math.atan2(f.y-y,f.x-x)}}});set()}catch(e){console.warn('no pool:',e);c?.remove();c=null}}
+ let begun=false;const set=()=>{const want=document.body.classList.contains('new')&&!still.matches;if(want&&!begun){begun=true;return void start()}on=want&&!!tex;document.body.classList.toggle('pool',on);if(on)size();run()};still.addEventListener('change',set);return {set}})();
+let toArabic=false;      // set by the link to the Arabic-only hadith, when they start on another page
+const PAGES=['about','ratings','translation','sources','privacy'];
+async function route(){      // follows the address: the first page, or a question and its results
+ at_=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));const q=(at_.q||'').trim().slice(0,400),me=++run,home=!word(q);
+ const page=PAGES.find(x=>location.hash=='#'+x),front=home&&!page,was=document.body.classList.contains('new');
+ const draw=()=>{document.body.classList.toggle('new',front);pool.set();$('home').hidden=!front;document.querySelector('main').hidden=home;for(const x of PAGES)$('p-'+x).hidden=x!=page;$('q').value=home?'':q;document.title=(page?$('p-'+page).querySelector('h1').textContent+' - ':home?'':q+' - ')+'ماء مَعین';scrollTo({top:0,behavior:'instant'})};
+ document.body.classList.remove('busy');if(front!=was||page)await smooth(draw);else draw();if(me!=run)return;
+ if(home){if(front&&matchMedia('(pointer:fine)').matches)$('q').focus({preventScroll:true});return}
+ const want=$('ai').checked,key=want+q;data=kept.get(key)||(data?.key==key?data:null);      // turning a page never asks the question again
+ if(!data){$('lead').textContent='در حال جستجو';document.body.classList.add('busy');$('found').hidden=$('sift').hidden=$('again').hidden=true;let d,many;
+  try{const r=await fetch(API+'/search',{method:'POST',body:new URLSearchParams(want?{q,sort:1}:{q})});many=r.status==429;if(!r.ok)throw 0;d=Object.assign(await r.json(),{want,key})}catch{}
+  if(d&&!HOW(d))kept.set(key,d);if(me!=run)return;document.body.classList.remove('busy');
+  if(!d)return instead(many?'در زمان کوتاهی سؤال‌های زیادی پرسیده‌اید. کمی بعد دوباره امتحان کنید.':PUBLIC?'جستجو انجام نشد. اینترنت خود را ببینید و چند لحظه دیگر دوباره امتحان کنید.':'جستجو انجام نشد. ببینید برنامه هنوز باز است.','دوباره',route);data=d}
+ if(!data.hits.length)return instead('حدیثی با این کلمه‌ها پیدا نشد. سؤال را با کلمه‌های ساده‌تر بنویسید.','پاک کردن سؤال',()=>{location.hash=''});
+ if((data.far&&!near()||data.fits===0)&&!data.seen)return instead('در این کتاب‌ها حدیثی درباره این سؤال پیدا نشد. اگر سؤال درباره چیزی از زمان ماست، موضوع کلی‌ترش را بپرسید؛ مثلا به جای «ویزا ندادند چه کنم؟» بنویسید «وقتی کارم گره خورده چه کنم؟».','نزدیک‌ترین احادیث را نشان بده',()=>{data.seen=true;show()});
+ show();$('lead').focus({preventScroll:true});if(toArabic)$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});toArabic=false}
+const ask=q=>{const a='#'+new URLSearchParams({q});if(location.hash==a){data=null;route()}else location.hash=a};
+$('try').append(...TRY.map(t=>btn('',t,()=>ask(t))));
+for(const at of ['books','books2']){const L=BOOKS.map(([b,by,n,fa])=>el('li','',el('span','',el('b','',b),' '+by),el('span','soft',`${N(n.toLocaleString('en')).replace(/,/g,'٬')} ${fa==3?'خطبه، نامه و سخن':'حدیث'}`,el('span','pub',['، فعلا فقط عربی','، با ترجمه فارسی','، بیشتر آن با ترجمه فارسی','، فعلا فقط عربی و بدون سند'][fa||0]))));$(at).append(...L.slice(0,10));$(at).after(el('details','',el('summary','',`${N(L.length-10)} کتاب دیگر`),el('ul','books',...L.slice(10))))}
+for(const x of $('d').querySelectorAll('details')){const c=x.cloneNode(true);c.removeAttribute('id');$('more').append(c)}
+
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!word(q)){$('q').setCustomValidity('سؤالتان را با دست‌کم یک کلمه بنویسید.');$('q').reportValidity();return}ask(q)};$('q').addEventListener('input',()=>$('q').setCustomValidity(''));
+$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('who').onchange=()=>{who=$('who').value;change({f:''})};$('by').onchange=()=>change({o:$('by').value=='g'?'g':''});
+try{$('ai').checked=localStorage.sort=='1'&&!PUBLIC;if(SIZES.includes(localStorage.size))$('size').value=localStorage.size}catch{}
+$('size').onchange=()=>{try{localStorage.size=$('size').value}catch{}change({})};
+$('ai').onchange=()=>{try{localStorage.sort=$('ai').checked?'1':'0'}catch{}if(!document.body.classList.contains('new'))route()};      // sorts the question on the screen, or undoes it
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>{for(const x of $('d').querySelectorAll('details'))x.open=false;const x=$('d-'+b.dataset.open);$('d').showModal();if(x){x.open=true;x.scrollIntoView({block:'nearest'});x.firstChild.focus()}};$('one-shut').onclick=()=>$('one').close();$('one').onclick=e=>{if(e.target==$('one'))$('one').close()};$('one').onclose=()=>{seen.length=0;asked++};$('back').onclick=()=>{seen.pop();peek(seen.at(-1),true)};$('shut').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};onhashchange=()=>{$('one').close();route()};route();
+</script></body></html>
