@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-public data-api="https://search-332376147986.us-central1.run.app" data-human="0x4AAAAAAHBgrYl-ZRMTamml" lang="fa" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://search-332376147986.us-central1.run.app; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماء مَعین</title>
+<html data-public data-api="https://search-332376147986.us-central1.run.app" data-human="0x4AAAAAAHBgrYl-ZRMTamml" data-count="b01b3e7e172e4748a5c772de4ee05ef4" lang="fa" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src https://search-332376147986.us-central1.run.app https://cloudflareinsights.com; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ماء مَعین</title>
 <meta name="description" content="جستجو در احادیث شیعه به زبان خودتان"><meta name="theme-color" content="#0c5560"><link rel="icon" href="/img/icon.png" type="image/png">
 <link rel="preload" href="/img/wall.webp" as="image"><link rel="preload" href="/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -181,11 +181,13 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 </article>
 <article class="wrap page" id="p-privacy" hidden>
 <h1>حریم خصوصی</h1>
-<p>ماء مَعین حساب کاربری، تبلیغ و ابزار ردیابی ندارد.</p>
+<p>ماء مَعین حساب کاربری و تبلیغ ندارد، کوکی نمی‌گذارد و شما را در سایت‌های دیگر دنبال نمی‌کند.</p>
 <h2>سؤال شما</h2>
 <p>متن سؤال برای پیدا کردن احادیث به گوگل فرستاده می‌شود، بدون نام یا نشانی شما. خود ما سؤال را در جایی ثبت نمی‌کنیم؛ فقط برنامه پاسخ سؤال‌های اخیر را مدتی در حافظه موقت نگه می‌دارد تا سؤال تکراری دوباره فرستاده نشود، و معلوم نیست هر سؤال از چه کسی بوده است. با این حال نام و اطلاعات شخصی در سؤال ننویسید.</p>
 <h2>نشانی اینترنتی شما</h2>
 <p>برای جلوگیری از سوءاستفاده، تعداد سؤال‌های هر نشانی اینترنتی حداکثر یک روز در حافظه موقت شمرده می‌شود و ثبت نمی‌شود. شرکتی که سایت روی آن قرار دارد ممکن است مانند هر سایت دیگری نشانی بازدیدکنندگان را طبق قوانین خودش نگه دارد.</p>
+<h2>شمارش بازدیدها</h2>
+<p>برای این که بدانیم سایت چقدر بازدید دارد از ابزار Web Analytics شرکت Cloudflare استفاده می‌کنیم. این ابزار کوکی نمی‌گذارد. کشور، نوع دستگاه و مرورگر، سایتی که از آن آمده‌اید و سرعت باز شدن صفحه را به ما نشان می‌دهد، ولی سؤال شما به آن فرستاده نمی‌شود.</p>
 <h2>جلوگیری از ربات‌ها</h2>
 <p>برای این که ربات‌ها سایت را از کار نیندازند، ابزار Turnstile از شرکت Cloudflare هنگام باز شدن سایت بررسی می‌کند که بازدیدکننده انسان است. برای این کار نشانی اینترنتی و اطلاعاتی فنی درباره مرورگر شما به Cloudflare می‌رسد، ولی سؤال و پیام شما نه. اگر این ابزار باز نشود، باز هم می‌توانید جستجو کنید، با تعداد کمتر در روز.</p>
 <h2>نظرهایی که می‌فرستید</h2>
@@ -234,6 +236,8 @@ function source(h){if(!h.his.url)return el('span','soft small',`(${h.his_book}${
 let pass='';const KEY=document.documentElement.dataset.human;
 if(KEY){const s=el('script'),b=el('div','human');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;document.body.append(b);
  s.onload=()=>turnstile.render(b,{sitekey:KEY,language:'fa',appearance:'interaction-only','refresh-expired':'manual','error-callback':()=>true,callback:async token=>{try{const r=await fetch(API+'/pass',{method:'POST',body:new URLSearchParams({token})});if(r.ok)pass=await r.text()}catch{}}});document.head.append(s)}
+// Cloudflare Web Analytics counts visits, on maemaeen.org only. The question stands in the address after #, which the counter cuts off; "spa" is off so that it does not follow the visitor from question to question
+const COUNT=document.documentElement.dataset.count;if(COUNT){const s=el('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.dataset.cfBeacon=JSON.stringify({token:COUNT,spa:false});document.head.append(s)}
 const go=x=>btn('link go',at(x),()=>peek(x));
 // a hadith named under another one opens in a window over the page, so the reader's place in the results is kept; its own links open in the same window, with a way back
 const seen=[];let asked=0;
