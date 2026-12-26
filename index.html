@@ -153,7 +153,9 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <p>هر حدیث را چند نفر، یکی از دیگری، نقل کرده‌اند تا به کتاب رسیده است. برنامه ما درباره هر راوی به کتاب‌های کهن راوی‌شناسی نگاه می‌کند و از روی قانون‌های ثابت به سند نتیجه می‌دهد. هوش مصنوعی در این نتیجه نقشی ندارد.</p>
 <ol class="rules"><li><b>فقط گواهی نزدیک به زمان راویان.</b> برای سنجش ما، سخن کسانی گواهی به شمار می‌آید که تا سال ۴۶۰ هجری درگذشته‌اند، مانند کشّی، نجاشی و شیخ طوسی.</li>
 <li><b>سند به اندازه ضعیف‌ترین راوی‌اش محکم است.</b> یک راوی ناشناس بس است که نتیجه «روشن نیست» شود، هر قدر بقیه مورد اعتماد باشند.</li>
-<li><b>احترام با اعتماد فرق دارد.</b> اگر کسی را فقط ستوده باشند ولی نگفته باشند «مورد اعتماد» است، نتیجه روشن نیست.</li>
+<li><b>احترام با اعتماد فرق دارد.</b> اگر کسی را فقط ستوده باشند ولی نگفته باشند «مورد اعتماد» است، نتیجه یک درجه پایین‌تر می‌آید: «سند خوب».</li>
+<li><b>سند بریده را جدا نشان می‌دهیم.</b> وقتی کتاب نام یک راوی را نیاورده باشد، می‌نویسیم «سند بریده».</li>
+<li><b>دو سند با هم.</b> گاهی کتاب دو راه را در یک سند آورده است. هر کدام را جدا می‌سنجیم و راه محکم‌تر نتیجه را تعیین می‌کند.</li>
 <li><b>عقیده راوی به تنهایی نمره‌اش را کم نمی‌کند.</b> آنچه می‌سنجیم راستگویی و دقت او در نقل است.</li>
 <li><b>«نمی‌دانیم» را پنهان نمی‌کنیم.</b> اگر چند نفر یک نام داشته باشند یا بخشی از سند خوانده نشود، همان را می‌نویسیم.</li></ol>
 <p>کنار سنجش ما می‌توانید نظر علامه مجلسی و پدرش را هم ببینید. نظر آنان جدا نشان داده می‌شود و در سنجش ما اثری ندارد.</p>
@@ -175,7 +177,7 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <p>از این کتاب‌ها فقط روایت‌هایی را آورده‌ایم که سند دارند. تنها استثنا نهج البلاغه است که سید رضی سندهایش را نیاورده؛ کنار هر بخش آن نوشته‌ایم «بدون سند».</p>
 <ul class="books" id="books2"></ul>
 <h2>سنجش راویان</h2>
-<p>رجال کشّی (گزیده شیخ طوسی)، فهرست نجاشی، و فهرست و رجال شیخ طوسی.</p>
+<p>رجال کشّی (گزیده شیخ طوسی)، فهرست نجاشی، فهرست و رجال و عدة الاصول شیخ طوسی، و پاسخ شیخ مفید به اهل موصل.</p>
 <h2>نظر علامه مجلسی و پدرش</h2>
 <p>درباره الکافی از مرآة العقول، به نقل از <a class="link" href="https://thaqalayn.com" target="_blank" rel="noopener noreferrer">Thaqalayn (Stichting Thaqalayn)</a> با مجوز <a class="link" href="https://creativecommons.org/licenses/by/4.0/deed.fa" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>؛ ما آن‌ها را به متن خودمان وصل و فاصله‌هایشان را درست کرده‌ایم. درباره تهذیب از ملاذ الاخیار و درباره من لا یحضره الفقیه از لوامع صاحبقرانی.</p>
 <h2>قرآن</h2>
@@ -219,7 +221,7 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <details><summary>آیا همه احادیث پیدا می‌شوند؟</summary><p>نه. جستجو همیشه ۱۰۰ حدیث نزدیک‌تر را می‌آورد، حتی اگر حدیث مرتبطی نباشد، و ممکن است حدیث مهمی را پیدا نکند. هر چه جلوتر بروید احادیث از سؤال دورتر می‌شوند. اگر «محکم‌ترین سند» را انتخاب کنید، همین ۱۰۰ حدیث از نو چیده می‌شوند و شاید حدیثی بالا بیاید که کمتر به سؤال شما مربوط است.</p></details>
 <p style="margin:18px 0 0"><button class="open" id="shut" type="button">بستن</button></p></div></dialog><script>
 const $=i=>document.getElementById(i),N=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const R={supported:['همه راویان مورد اعتمادند','good',0],'likely supported':['راویان احتمالا مورد اعتمادند','good',1],open:['روشن نیست','mid',2],none:['برنامه ما هنوز سند این کتاب را بررسی نکرده','none',2.5],chainless:['بدون سند؛ نویسنده کتاب سندها را نیاورده است','none',2.6],'likely weak':['احتمالا راوی ضعیف دارد','bad',3],weak:['راوی ضعیف دارد','bad',4]};
+const R={supported:['همه راویان مورد اعتمادند','good',0],'likely supported':['راویان احتمالا مورد اعتمادند','good',1],good:['سند خوب: همه راویان مورد اعتمادند یا ستایش شده‌اند','good',1.5],open:['روشن نیست','mid',2],broken:['سند بریده: نام یک راوی نیامده','mid',2.2],none:['برنامه ما هنوز سند این کتاب را بررسی نکرده','none',2.5],chainless:['بدون سند؛ نویسنده کتاب سندها را نیاورده است','none',2.6],'likely weak':['احتمالا راوی ضعیف دارد','bad',3],weak:['راوی ضعیف دارد','bad',4]};
 const Y={'not named':'نام یک راوی نیامده','not read':'بخشی از سند را نتوانستیم بخوانیم','disputed':'درباره یک راوی اختلاف است','likely disputed':'درباره یک راوی احتمالا اختلاف است','unclear who':'معلوم نیست یک راوی دقیقا کیست','unknown':'کتاب‌ها درباره یک راوی نظری نداده‌اند','open':'وضع یک راوی روشن نیست','praised':'یک راوی ستایش شده ولی «مورد اعتماد» گفته نشده','beginning missing':'اول سند نیامده','no Imam named':'سند به امام نمی‌رسد یا نامش روشن نیست','no chain':'سند ندارد','two chains':'دو سند با هم آمده و دست‌کم یکی راوی ضعیف دارد'};
 const G={trusted:['مورد اعتماد','good'],'likely trusted':['احتمالا مورد اعتماد','good'],weak:['ضعیف','bad'],'likely weak':['احتمالا ضعیف','bad'],disputed:['مورد اختلاف','mid'],'likely disputed':['احتمالا مورد اختلاف','mid'],'unclear who':['معلوم نیست کدام شخص','mid'],unknown:['ناشناخته','mid'],praised:['ستایش شده، نه «مورد اعتماد»','mid'],open:['روشن نیست','mid'],'not read':['خوانده نشد','mid']};
 const FILTERS=[['all','همه'],['good','سند مورد اعتماد'],['mid','روشن نیست'],['bad','سند ضعیف'],['none','بررسی نشده']];
@@ -273,7 +275,7 @@ const fold=x=>{const f=el('div','fold',el('div','',x));return f};
 function card(h,n){      // one result: where it stands, the part that fits the question best, and its chain as a row of tiles. The button opens the whole hadith in its place
  const p=h.part||(h.fa.length?{text:h.fa[0].text,fa:true}:{text:h.text}),a=el('article'),t=el('p','snip'+(p.fa?'':' ar'),(p.later?'… ':'')+p.text.replace(/\s*\*{3}\s*$/,'')),us=who=='us',c=toneOf(h);if(!p.fa)t.lang='ar';a.style.setProperty('--i',Math.min(n,9));
  const says=us?R[h.rating][0]+(h.rating=='open'?'؛ '+Y[h.why]:''):h.his?`${h.his_by}: ${HIS[h.his.tone]}`:'نظری از او نداریم';
- const row=us&&h.rating!='none'&&h.men.length?el('span','chain',...h.men.map(s=>tile(tone(s),s.words))):tile(c);if(us)row.setAttribute('aria-hidden',true);
+ const row=us&&h.rating!='none'&&h.men.length?el('span','chain',...h.men.filter(s=>!s.beside).map(s=>tile(tone(s),s.words))):tile(c);if(us)row.setAttribute('aria-hidden',true);
  const chapter=el('span','',h.chapter||h.book);chapter.lang='ar';
  const src=el('h2','src',el('b','',h.name||h.book),' ',[h.volume&&`جلد ${N(h.volume)}`,h.page&&`صفحه ${N(h.page)}`,h.number&&`حدیث ${N(h.number)}`].filter(Boolean).join('، ')),short=fold(t),whole=el('div','fold');short.classList.add('on');whole.inert=true;let full=false;
  const turn=()=>{if(!whole.firstChild){whole.append(el('div','',body(h)));whole.offsetHeight}full=!full;a.classList.toggle('opened',full);whole.classList.toggle('on',full);short.classList.toggle('on',!full);whole.inert=!full;short.inert=full;o.textContent=full?'':'متن کامل و سند';o.classList.toggle('shut',full);full?o.setAttribute('aria-label',o.title='بستن حدیث'):(o.removeAttribute('aria-label'),o.title='');o.setAttribute('aria-expanded',full);if(!full&&a.getBoundingClientRect().top<0)a.scrollIntoView({block:'start',behavior:'smooth'})};
@@ -284,12 +286,13 @@ function body(h){
  const pair=el('div',h.fa.length?'pair':'',farsi(h));a.append(pair);if(h.filled)box.prepend(el('p','soft small','متن از نسخه علامه مجلسی است، چون نسخه ما اینجا ناقص است.'));
  if(h.text.length>620){t.classList.add('long');box.append(btn('link','همه متن عربی',b=>{b.textContent=t.classList.toggle('open-all')?'کوتاه کن':'همه متن عربی'}))}
  pair.append(box);
- if(us&&h.rating!='none'&&h.men.length){const c=el('span','chain',...h.men.map(s=>tile(tone(s),s.words)));c.setAttribute('aria-hidden',true);v.append(c)}
+ if(us&&h.rating!='none'&&h.men.length){const c=el('span','chain',...h.men.filter(s=>!s.beside).map(s=>tile(tone(s),s.words)));c.setAttribute('aria-hidden',true);v.append(c)}
  if(us)v.append(el('p','',el('b',toneOf(h),R[h.rating][0]),h.rating=='open'?'؛ '+Y[h.why]:''));else v.append(h.his?el('p','',h.his_by+' سند را ',el('b',toneOf(h),HIS[h.his.tone]),`: «${h.his.words}» `,source(h)):el('p','',`از ${h.his_by} درباره این حدیث نظری نداریم.`));
  if(us&&h.weakest.length)v.append(el('p','small','ضعیف‌ترین حلقه: '+h.weakest.join('، ')));if(!us||h.his)v.append(el('p','soft small',us?h.his_by+': '+hisSays(h):'سنجش ماء مَعین: '+label(h)));a.append(v,kin(h));
  h.men.forEach(s=>{const w=el('div'),g=el('span','g '+tone(s));
   if(!s.men.length){w.append(s.words);g.append('نام نیامده')}
   s.men.forEach((m,i)=>{w.append(i?' و ':'',m.name);if(m.man&&m.man!=m.name.replace(/^ابن /,'بن '))w.append(el('small','','یعنی '+m.man));g.append(i?'، ':'',G[m.grade][0])});
+  if(s.beside)w.append(el('small','','از راه دیگر همین سند؛ نتیجه از راه محکم‌تر است'));
   men.append(el('li','',tile(tone(s)),w,g))});
  const men_=w=>h.men.length?`${w} ${N(h.men.length)} حلقه سند`:w+' سند',c=el('p','ar',h.chain||'سند ندارد'),full=fold(el('div','',men,c));c.lang='ar';full.inert=true;
  const show=btn('open',men_('نمایش'),b=>{const on=full.classList.toggle('on');full.inert=!on;b.textContent=men_(on?'پنهان کردن':'نمایش');b.setAttribute('aria-expanded',on)});show.setAttribute('aria-expanded',false);
