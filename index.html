@@ -384,7 +384,7 @@ const PAGES=['about','ratings','translation','sources','privacy','contact'],TITL
 // online the links lead to real pages (/about/), which search engines can read; a plain click still opens the same text here at once
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]'),x=a&&PAGES.find(x=>a.getAttribute('href')=='/'+x+'/');if(x&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.hash=x}});
 async function route(){      // follows the address: the first page, or a question and its results
- at_=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));const q=(at_.q||'').trim().slice(0,400),me=++run,home=!word(q);
+ at_=Object.fromEntries(new URLSearchParams(location.hash.slice(1).replaceAll('&amp;','&')));const q=(at_.q||'').trim().slice(0,400),me=++run,home=!word(q);
  const page=PAGES.find(x=>location.hash=='#'+x),front=home&&!page,was=document.body.classList.contains('new');
  const draw=()=>{document.body.classList.toggle('new',front);pool.set();$('home').hidden=!front;document.querySelector('main').hidden=home;for(const x of PAGES)$('p-'+x).hidden=x!=page;$('q').value=home?'':q;document.title=(page?$('p-'+page).querySelector('h1').textContent+' - ':home?'':q+' - ')+(home&&!page?TITLE:'ماء مَعین');scrollTo({top:0,behavior:'instant'})};
  if(at_.h&&!home){const one={id:at_.h,s:at_.s};delete at_.h;delete at_.s;history.replaceState(null,'',address({}));peek(one)}      // a link from the Telegram bot opens one hadith over its results; it does not wait for the search
