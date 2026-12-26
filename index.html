@@ -185,6 +185,8 @@ dialog .band{height:26px;position:sticky;top:0;z-index:1}.pad{padding:14px 24px 
 <p>ماء مَعین حساب کاربری و تبلیغ ندارد، کوکی نمی‌گذارد و شما را در سایت‌های دیگر دنبال نمی‌کند.</p>
 <h2>سؤال شما</h2>
 <p>متن سؤال برای پیدا کردن احادیث به گوگل فرستاده می‌شود، بدون نام یا نشانی شما. خود ما سؤال را در جایی ثبت نمی‌کنیم؛ فقط برنامه پاسخ سؤال‌های اخیر را مدتی در حافظه موقت نگه می‌دارد تا سؤال تکراری دوباره فرستاده نشود، و معلوم نیست هر سؤال از چه کسی بوده است. با این حال نام و اطلاعات شخصی در سؤال ننویسید.</p>
+<h2>ربات تلگرام</h2>
+<p>سؤالی که در ربات تلگرام ما می‌نویسید از تلگرام می‌گذرد و تلگرام طبق قوانین خودش با آن رفتار می‌کند. ما نه سؤال را ثبت می‌کنیم و نه نام و شماره شما را؛ فقط تعداد سؤال‌های هر حساب حداکثر یک روز در حافظه موقت شمرده می‌شود.</p>
 <h2>نشانی اینترنتی شما</h2>
 <p>برای جلوگیری از سوءاستفاده، تعداد سؤال‌های هر نشانی اینترنتی حداکثر یک روز در حافظه موقت شمرده می‌شود و ثبت نمی‌شود. شرکتی که سایت روی آن قرار دارد ممکن است مانند هر سایت دیگری نشانی بازدیدکنندگان را طبق قوانین خودش نگه دارد.</p>
 <h2>شمارش بازدیدها</h2>
@@ -246,10 +248,10 @@ const go=x=>btn('link go',at(x),()=>peek(x));
 // a hadith named under another one opens in a window over the page, so the reader's place in the results is kept; its own links open in the same window, with a way back
 const seen=[];let asked=0;
 async function peek(x,back){
- const w=$('one'),me=++asked,hold=el('p','soft','در حال باز کردن');if(!back)seen.push(x);$('back').hidden=seen.length<2;$('one-name').textContent=place(x);$('one-text').replaceChildren(hold);if(!w.open)w.showModal();w.scrollTop=0;
+ const w=$('one'),me=++asked,hold=el('p','soft','در حال باز کردن');if(!back)seen.push(x);$('back').hidden=seen.length<2;$('one-name').textContent=x.name?place(x):'';$('one-text').replaceChildren(hold);if(!w.open)w.showModal();w.scrollTop=0;
  let h=null,many;try{const r=await fetch(API+'/cards',{method:'POST',body:new URLSearchParams({q:at_.q,id:x.id,pass})});many=r.status==429;if(r.ok)[h]=await r.json()}catch{}
  if(me!=asked||!w.open)return;if(!h){hold.textContent=many?'امروز احادیث زیادی باز کرده‌اید. فردا دوباره می‌توانید ادامه دهید.':'این حدیث باز نشد. اینترنت خود را ببینید و دوباره امتحان کنید.';return}
- const c=el('p','small soft',h.chapter||h.book);c.lang='ar';$('one-text').replaceChildren(c,body(h))}
+ $('one-name').textContent=place(h);const c=el('p','small soft',h.chapter||h.book);c.lang='ar';$('one-text').replaceChildren(c,body(h))}
 function kin(h){      // the same words, or the same meaning, elsewhere. It stands beside the rating and never changes it
  const b=el('div','kin'),known=x=>toneOf(x)!='none',strong=x=>known(x)&&known(h)&&toneOf(x)=='good'&&toneOf(h)!='good';
  if(h.again.some(strong))b.append(el('p','up','✓ همین سخن با سندی محکم‌تر هم آمده است.'));else if(h.like.some(x=>strong(x)&&!x.differs))b.append(el('p','up','✓ حدیثی نزدیک به این، با سندی محکم‌تر هم آمده است.'));
@@ -393,7 +395,8 @@ async function route(){      // follows the address: the first page, or a questi
   if(d.strange){const T=d.tries||[];instead('بیشتر این نوشته را نمی‌شناسیم. '+(T.length?T.length>1?'منظورتان یکی از این‌ها بود؟':'منظورتان این بود؟':'شاید هنگام نوشتن اشتباهی شده باشد؛ سؤالتان را دوباره ببینید.'),'با همین نوشته جستجو کن',()=>{sure.add(q);route()});$('again').prepend(...T.map(t=>btn('open meant',t,()=>ask(t))));return}data=d}
  if(!data.hits.length)return instead('حدیثی با این کلمه‌ها پیدا نشد. سؤال را با کلمه‌های ساده‌تر بنویسید.','پاک کردن سؤال',()=>{location.hash=''});
  if((data.far&&!near()||data.fits===0)&&!data.seen)return instead('در این کتاب‌ها حدیثی درباره این سؤال پیدا نشد. اگر سؤال درباره چیزی از زمان ماست، موضوع کلی‌ترش را بپرسید؛ مثلا به جای «ویزا ندادند چه کنم؟» بنویسید «وقتی کارم گره خورده چه کنم؟».','نزدیک‌ترین احادیث را نشان بده',()=>{data.seen=true;show()});
- show();$('lead').focus({preventScroll:true});if(toArabic)$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});toArabic=false}
+ show();$('lead').focus({preventScroll:true});if(at_.h){const id=at_.h;delete at_.h;history.replaceState(null,'',address({}));peek({id})}
+ if(toArabic)$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});toArabic=false}
 const sure=new Set;      // questions the server took for random letters and the visitor wants searched all the same
 const ask=q=>{const a='#'+new URLSearchParams({q});if(location.hash==a){data=null;route()}else location.hash=a};
 for(const at of ['books','books2']){const L=BOOKS.map(([b,by,n,fa])=>el('li','',el('span','',el('b','',b),' '+by),el('span','soft',`${N(n.toLocaleString('en')).replace(/,/g,'٬')} ${fa==3?'خطبه، نامه و سخن':'حدیث'}`,el('span','pub',['، فعلا فقط عربی','، با ترجمه فارسی','، بیشتر آن با ترجمه فارسی','، فعلا فقط عربی و بدون سند'][fa||0]))));$(at).append(...L.slice(0,10));$(at).after(el('details','',el('summary','',`${N(L.length-10)} کتاب دیگر`),el('ul','books',...L.slice(10))))}
