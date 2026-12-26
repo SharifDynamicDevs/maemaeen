@@ -573,7 +573,7 @@ async function route(){      // follows the address: the first page, or a questi
  show();$('lead').focus({preventScroll:true});if(toArabic)$('list').querySelector('.arabic')?.scrollIntoView({behavior:'smooth'});toArabic=false}
 const sure=new Set;      // questions the server took for random letters and the visitor wants searched all the same
 const ask=q=>{const a='#'+new URLSearchParams({q});if(location.hash==a){data=null;route()}else location.hash=a};
-for(const at of ['books','books2']){const L=BOOKS.map(([b,by,n,fa])=>el('li','',el('span','',el('b','',b),' '+by),el('span','soft',`${N(n.toLocaleString('en')).replace(/,/g,'٬')} ${fa==3?'خطبه، نامه و سخن':'حدیث'}`,el('span','pub',['، فعلا فقط عربی','، با ترجمه فارسی','، بیشتر آن با ترجمه فارسی','، فعلا فقط عربی و بدون سند'][fa||0]))));$(at).append(...L.slice(0,10));$(at).after(el('details','',el('summary','',`${N(L.length-10)} کتاب دیگر`),el('ul','books',...L.slice(10))))}
+for(const at of ['books','books2']){const L=BOOKS.map(([b,by,n,fa])=>el('li','',el('span','',el('b','',b),' '+by),el('span','soft',`${N(n.toLocaleString('en')).replace(/,/g,'،')} ${fa==3?'خطبه، نامه و سخن':'حدیث'}`,el('span','pub',['','، با ترجمه فارسی','، بیشتر آن با ترجمه فارسی','، بدون سند'][fa||0]))));$(at).append(...L.slice(0,10));$(at).after(el('details','',el('summary','',`${N(L.length-10)} کتاب دیگر`),el('ul','books',...L.slice(10))))}
 for(const x of $('d').querySelectorAll('details')){const c=x.cloneNode(true);c.removeAttribute('id');$('more').append(c)}
 
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!word(q)){$('q').setCustomValidity('سؤالتان را با دست‌کم یک کلمه بنویسید.');$('q').reportValidity();return}ask(q)};$('q').addEventListener('input',()=>$('q').setCustomValidity(''));
