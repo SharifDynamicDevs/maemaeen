@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "ماء مَعین",
+  "short_name": "ماء مَعین",
+  "description": "جستجو در احادیث شیعه به زبان فارسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#083e4e",
+  "theme_color": "#0c5560",
+  "icons": [
+    {"src": "/img/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/img/app-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/img/app-round.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
