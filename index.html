@@ -437,7 +437,7 @@ let toArabic=false;      // set by the link to the Arabic-only hadith, when they
 const PAGES=['about','ratings','translation','sources','privacy','contact'],TITLE=document.title;
 // online the links lead to real pages (/about/), which search engines can read; a plain click still opens the same text here at once
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]'),x=a&&PAGES.find(x=>a.getAttribute('href')=='/'+x+'/');if(x&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();location.hash=x}});
-const SHELF={'الکافی':'kafi','من لا یحضره الفقیه':'faqih','الخصال':'khisal','التوحید':'tawhid'};      // the books that can be read
+const SHELF={'الکافی':'kafi','من لا یحضره الفقیه':'faqih','الخصال':'khisal','التوحید':'tawhid','تهذیب الاحکام':'tahdhib'};      // the books that can be read
 // the library: #lib the shelf, #lib=kafi its parts, &part=2 the chapters of a part, &ch=3 one chapter
 const VOLUMES={'الکافی':[8,0],'تهذیب الاحکام':[10,1],'من لا یحضره الفقیه':[4,2],'الاستبصار':[4,4]},SKINS=[3,8,5,10,6,9,7,11,4,2],NARROW=matchMedia('(max-width:899px)');
 const ROOM={      // where the shelves of each photograph are, in its own pixels: base, where the books stand
