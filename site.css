@@ -9,7 +9,7 @@
 --paper:#fdfaf1;--ground:#f1f6f5;--sheet:#fff;--ink:#0d2b30;--soft:#4a6667;--line:#c9dad8;--link:#0b5f69;--good:#0a6a5e;--mid:#855400;--bad:#a2321f;--good-bg:#e0f0ec;--mid-bg:#f8edd3;--bad-bg:#f9e6e1;color-scheme:light;
 --text:Naskh,"Geeza Pro",serif;--title:Amiri,"Geeza Pro",serif;--ease:cubic-bezier(.22,.8,.3,1)}
 @media(prefers-color-scheme:dark){:root{--paper:#10292d;--ground:#071a1e;--sheet:#0d272c;--ink:#e8f0ec;--soft:#9cb7b4;--line:#21454a;--link:#7fd0cd;--good:#72d0bd;--mid:#e5b45c;--bad:#f39c88;--good-bg:#10332f;--mid-bg:#2c2716;--bad-bg:#35211d;color-scheme:dark}}
-*{box-sizing:border-box}
+*{box-sizing:border-box}.wall{-webkit-tap-highlight-color:transparent}      /* no blue flash on a touched tile: the water answers instead */
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:16px/1.85 var(--text)}
 button,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:4px}
