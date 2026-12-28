@@ -196,13 +196,13 @@ a.tome{filter:brightness(var(--b)) hue-rotate(var(--hue))}a.tome b,a.tome i{filt
 <p>امام کاظم (علیه السلام) درباره این آیه فرمود: هرگاه امامتان از شما پنهان شود، چه کسی برایتان امامی تازه می‌آورد؟</p>
 <p class="soft small">الکافی، جلد ۱، صفحه ۳۳۹، حدیث ۱۴. سند این حدیث در سنجش ما «روشن نیست»، چون درباره یک راوی آن اختلاف است.</p>
 <h2>اگر اشتباهی دیدید</h2>
-<p>هر حدیثی را که باز کنید، زیر آن می‌توانید بنویسید که ترجمه‌اش کجا اشکال دارد یا بگویید که به سؤالتان نمی‌خورد. این نظرها خوانده می‌شوند. برای هر چیز دیگر، <a class="link" href="#contact">با ما تماس بگیرید</a>.</p>
+<p>هر حدیثی را که باز کنید، زیر آن می‌توانید بنویسید که ترجمه یا سندش کجا اشکال دارد یا بگویید که به سؤالتان نمی‌خورد. این نظرها خوانده می‌شوند. برای هر چیز دیگر، <a class="link" href="#contact">با ما تماس بگیرید</a>.</p>
 </article>
 <article class="wrap page" id="p-contact" hidden>
 <h1>ارتباط با ما</h1>
 <p>پیشنهاد، انتقاد، اشتباهی که دیده‌اید یا کتابی که جایش خالی است؛ هر چه هست برایمان بنویسید. پیام‌ها خوانده می‌شوند.</p>
 <p>در تلگرام هم می‌توانید سؤال بپرسید: <a class="link" href="https://t.me/maemaeen_org_bot" target="_blank" rel="noopener noreferrer">ربات ماء مَعین</a></p>
-<p class="soft">به سؤال شرعی جواب نمی‌دهیم. برای اشکال ترجمه یک حدیث، بهتر است همان حدیث را باز کنید و «ترجمه اشکال دارد؟» را بزنید تا بدانیم کدام حدیث است.</p>
+<p class="soft">به سؤال شرعی جواب نمی‌دهیم. برای اشکال ترجمه یا سند یک حدیث، بهتر است همان حدیث را باز کنید و «ترجمه یا سند اشکال دارد؟» را بزنید تا بدانیم کدام حدیث است.</p>
 <form id="write" novalidate><label for="w-text">پیام شما</label><textarea id="w-text" maxlength="2000" rows="6" required></textarea>
 <label for="w-reply">ایمیل شما، فقط اگر جواب می‌خواهید</label><input id="w-reply" type="email" maxlength="200" autocomplete="email" dir="ltr">
 <button class="open" type="submit">فرستادن پیام</button><p class="small" id="w-out" role="status"></p></form>
@@ -356,9 +356,9 @@ function say(h){
  const fit=[['بله',true],['نه',false]].map(([t,v])=>btn('chip',t,async b=>{if(await send({about:'result',fits:v,question:q},fit))b.setAttribute('aria-pressed',true)}));
  if(!('lib' in at_))row.append(el('span','','این حدیث به سؤال شما می‌خورد؟'),...fit,el('span','gap'));
  if(h.fa[0]?.by=='ours'){
-  const area=t=>{const a=el('textarea');a.maxLength=1000;a.rows=2;return [el('label','',t,a),a]},[l1,wrong]=area('کجای ترجمه اشکال دارد؟'),[l2,better]=area('ترجمه پیشنهادی شما، اگر دارید'),f=fold(el('div','',l1,l2,el('p','soft small','نام و اطلاعات شخصی ننویسید. نظرها خوانده می‌شوند، ولی خودبه‌خود چیزی را عوض نمی‌کنند.')));f.inert=true;
+  const area=t=>{const a=el('textarea');a.maxLength=1000;a.rows=2;return [el('label','',t,a),a]},[l1,wrong]=area('کجای ترجمه یا سند اشکال دارد؟'),[l2,better]=area('ترجمه پیشنهادی شما، اگر دارید'),f=fold(el('div','',l1,l2,el('p','soft small','نام و اطلاعات شخصی ننویسید. نظرها خوانده می‌شوند، ولی خودبه‌خود چیزی را عوض نمی‌کنند.')));f.inert=true;
   const go=btn('open','فرستادن',async()=>{if(!wrong.value.trim()&&!better.value.trim()){wrong.focus();return}if(await send({about:'translation',wrong:wrong.value,better:better.value},[go])){show(false);open.disabled=true}});f.firstChild.append(go);
-  const show=on=>{f.classList.toggle('on',on);f.inert=!on;open.setAttribute('aria-expanded',on);if(on)wrong.focus({preventScroll:true})},open=btn('link','ترجمه اشکال دارد؟',()=>show(!f.classList.contains('on')));open.setAttribute('aria-expanded',false);row.append(open);box.append(f)}
+  const show=on=>{f.classList.toggle('on',on);f.inert=!on;open.setAttribute('aria-expanded',on);if(on)wrong.focus({preventScroll:true})},open=btn('link','ترجمه یا سند اشکال دارد؟',()=>show(!f.classList.contains('on')));open.setAttribute('aria-expanded',false);row.append(open);box.append(f)}
  box.append(out);return box}
 const HOW=d=>d.by=='local'?'گوگل در دسترس نبود؛ این نتیجه‌ها از جستجوی ساده‌تر خود برنامه است.':d.want&&!d.far&&d.fits==null?'این بار هوش مصنوعی نتیجه‌ها را مرتب نکرد؛ ترتیب از خود جستجو است.':'';
 // The address after # holds the question and the page, so the browser's back button works; that part never leaves the browser.
